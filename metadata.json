@@ -1,0 +1,7 @@
+{
+  "name": "CareerAI – Smart Placement & Career Intelligence Platform",
+  "description": "Smart placement prediction, AI resume analyzer, skill-gap detection, personalized learning roadmaps, and coding interview intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

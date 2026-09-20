@@ -45,7 +45,7 @@ export const CareerRecommendationsScreen: React.FC = () => {
                 Career Intelligence & Role Match Matrix
               </h1>
               <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 border border-indigo-500/30">
-                Market Trends 2024–2025
+                Market Trends (Cohort 2024–2028)
               </span>
               <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-400 border border-amber-500/30">
                 Simulated Market Data (Demo)

@@ -13,7 +13,9 @@ import {
   CheckCircle2, 
   Save, 
   Sparkles,
-  ShieldCheck
+  ShieldCheck,
+  Camera,
+  Upload
 } from 'lucide-react';
 import { useCareer } from '../../context/CareerContext';
 import { CollegeTier, JobRole } from '../../types';
@@ -25,6 +27,23 @@ export const ProfileScreen: React.FC = () => {
   const [newSkillLevel, setNewSkillLevel] = useState(80);
   const [newCompany, setNewCompany] = useState('');
   const [savedSuccess, setSavedSuccess] = useState(false);
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        if (typeof reader.result === 'string') {
+          const updated = { ...formData, avatar: reader.result };
+          setFormData(updated);
+          updateStudentProfile(updated);
+          setSavedSuccess(true);
+          setTimeout(() => setSavedSuccess(false), 2500);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,6 +119,81 @@ export const ProfileScreen: React.FC = () => {
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
+        {/* Verified Profile Photo */}
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <Camera className="h-4 w-4 text-indigo-400" />
+              Verified Profile Photo
+            </h2>
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Verified Profile Photo
+            </span>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 pt-2">
+            <div className="relative shrink-0">
+              <img
+                src={formData.avatar || studentProfile.avatar}
+                alt={studentProfile.name}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallback) {
+                    target.dataset.fallback = 'true';
+                    target.src = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
+                  }
+                }}
+                className="h-28 w-28 md:h-32 md:w-32 rounded-2xl object-cover border-2 border-indigo-500/50 shadow-xl shadow-indigo-950/50"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute -bottom-2 -right-2 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white border-2 border-slate-900 flex items-center gap-1 shadow">
+                <CheckCircle2 className="h-3 w-3" /> Active
+              </div>
+            </div>
+
+            <div className="flex-1 space-y-3 text-center sm:text-left">
+              <div>
+                <h3 className="text-lg font-bold text-white tracking-tight">{formData.name}</h3>
+                <p className="text-xs text-indigo-400 font-medium mt-0.5">
+                  {formData.degree || 'B.Tech'} • {formData.branch || 'Computer Science Engineering (CSE) – Core'}
+                </p>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Target Role: <span className="text-emerald-400 font-semibold">{formData.targetRole}</span> • Academic Year: <span className="text-white font-semibold">{formData.academicYear || '2024–2028'}</span> • CGPA: <span className="text-white font-semibold">{formData.cgpa}/10</span>
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <label className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-500 active:scale-95 transition-all cursor-pointer shadow-md shadow-indigo-600/30">
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>Upload Photo</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    className="hidden"
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const updated = { ...formData, avatar: '/screen.png' };
+                    setFormData(updated);
+                    updateStudentProfile(updated);
+                    setSavedSuccess(true);
+                    setTimeout(() => setSavedSuccess(false), 2500);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-slate-700 hover:text-white transition-all"
+                >
+                  <Camera className="h-3.5 w-3.5 text-slate-400" />
+                  <span>Reset to Default Photo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Basic Identity & Academic Information */}
         <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-800">
@@ -151,7 +245,7 @@ export const ProfileScreen: React.FC = () => {
               <label className="text-slate-300 font-medium block mb-1">Academic Year</label>
               <input
                 type="text"
-                value={formData.academicYear || '2024–2025'}
+                value={formData.academicYear || '2024–2028'}
                 onChange={(e) => setFormData({ ...formData, academicYear: e.target.value })}
                 className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
               />
@@ -190,6 +284,22 @@ export const ProfileScreen: React.FC = () => {
                 <option value="Tier 1">Tier 1 (IIT / NIT / BITS / Top IIIT)</option>
                 <option value="Tier 2">Tier 2 (Top State Univ / Premier Autonomous)</option>
                 <option value="Tier 3">Tier 3 (Affiliated / Regional College)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="text-slate-300 font-medium block mb-1">Primary Career Target Role</label>
+              <select
+                value={formData.targetRole}
+                onChange={(e) => setFormData({ ...formData, targetRole: e.target.value as JobRole })}
+                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-emerald-400 font-medium focus:border-indigo-500 focus:outline-none"
+              >
+                <option value="AI/ML Engineer">AI/ML Engineer (Primary Target)</option>
+                <option value="Full Stack Software Engineer">Full Stack Software Engineer</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="DevOps & Cloud Engineer">DevOps & Cloud Engineer</option>
+                <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                <option value="Product Manager (APM)">Product Manager (APM)</option>
               </select>
             </div>
           </div>

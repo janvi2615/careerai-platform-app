@@ -26,7 +26,7 @@ export const AnalyticsScreen: React.FC = () => {
               Placement Analytics & Campus Cohort Intelligence
             </h1>
             <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 border border-indigo-500/30">
-              Campus Drive 2024–2025
+              Campus Drive (Cohort 2024–2028)
             </span>
             <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-400 border border-amber-500/30">
               Simulated Cohort Data (Demo)
@@ -195,7 +195,7 @@ export const AnalyticsScreen: React.FC = () => {
 
           <div className="mt-4 rounded-xl border border-indigo-500/20 bg-indigo-950/20 p-3 text-[11px] text-slate-300 leading-relaxed">
             <span className="font-bold text-indigo-300 block mb-1">Hiring Committee Signal:</span>
-            Your profile profile exhibits top-decile algorithmic readiness. Maintaining this momentum through Round 2 system design ensures 86%+ Tier-1 conversion.
+            Your candidate profile exhibits top-decile algorithmic readiness and high ML systems aptitude. Maintaining this momentum through technical rounds ensures 86%+ Tier-1 conversion.
           </div>
         </div>
       </div>

@@ -169,11 +169,21 @@ export const Header: React.FC = () => {
           <img
             src={studentProfile.avatar}
             alt={studentProfile.name}
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (!target.dataset.fallback) {
+                target.dataset.fallback = 'true';
+                target.src = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
+              }
+            }}
             className="h-7 w-7 rounded-md object-cover border border-slate-700"
+            referrerPolicy="no-referrer"
           />
           <div className="hidden lg:block text-left text-xs">
             <p className="font-medium text-slate-200 leading-none truncate max-w-[130px]">{studentProfile.name}</p>
-            <p className="text-[10px] text-indigo-400 leading-tight mt-0.5">B.Tech CSE Core</p>
+            <p className="text-[10px] text-indigo-400 leading-tight mt-0.5">
+              B.Tech CSE • {studentProfile.academicYear || '2024–2028'}
+            </p>
           </div>
         </button>
       </div>

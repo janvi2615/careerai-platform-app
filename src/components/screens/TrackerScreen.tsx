@@ -37,8 +37,8 @@ export const TrackerScreen: React.FC = () => {
   // Application Modal state
   const [isAddAppOpen, setIsAddAppOpen] = useState(false);
   const [newCompany, setNewCompany] = useState('');
-  const [newRole, setNewRole] = useState('Software Development Engineer (SDE 1)');
-  const [newPackage, setNewPackage] = useState('20');
+  const [newRole, setNewRole] = useState('AI/ML Engineer');
+  const [newPackage, setNewPackage] = useState('24');
   const [newStage, setNewStage] = useState<ApplicationStage>('Applied');
   const [newNextRound, setNewNextRound] = useState('');
 

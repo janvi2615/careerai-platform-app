@@ -75,7 +75,7 @@ export const SkillGapScreen: React.FC = () => {
         <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Target Role Standard</span>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-indigo-300 truncate">{studentProfile.targetRole.split(' ')[0]}</span>
+            <span className="text-xl font-bold text-indigo-300 truncate">{studentProfile.targetRole}</span>
             <span className="text-xs text-emerald-400 font-mono">Tier-1 Threshold</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-1">Calibrated from Google, Amazon & Atlassian rubrics</p>
@@ -84,9 +84,13 @@ export const SkillGapScreen: React.FC = () => {
         <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Fastest Velocity Win</span>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-lg font-bold text-amber-400">System Design (LLD/HLD)</span>
+            <span className="text-lg font-bold text-amber-400 truncate">
+              {skillGaps.find(g => g.gap > 0)?.skill || 'MLOps & Model Deployment'}
+            </span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">Bridging this +21% gap unlocks +14% Tier-1 placement probability</p>
+          <p className="text-[11px] text-slate-500 mt-1">
+            Bridging this +{skillGaps.find(g => g.gap > 0)?.gap || 20}% gap unlocks +14% Tier-1 placement probability
+          </p>
         </div>
       </div>
 

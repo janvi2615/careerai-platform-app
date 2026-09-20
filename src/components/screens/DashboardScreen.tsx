@@ -56,23 +56,48 @@ export const DashboardScreen: React.FC = () => {
       <div className="relative overflow-hidden rounded-2xl border border-indigo-500/20 bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 p-6 md:p-8">
         <div className="absolute right-0 top-0 -mt-8 -mr-8 h-64 w-64 rounded-full bg-indigo-600/10 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-300 border border-indigo-500/30">
-                <Sparkles className="h-3.5 w-3.5 text-indigo-400" /> Smart Placement & Career Intelligence
-              </span>
-              <span className="rounded-full bg-slate-800/80 px-2.5 py-0.5 text-xs text-slate-300 border border-slate-700">
-                {studentProfile.degree || 'B.Tech'} • {studentProfile.branch || 'Computer Science Engineering (CSE) – Core'} • Year {studentProfile.academicYear || '2024–2025'} • CGPA {studentProfile.cgpa}/10
-              </span>
+          <div className="flex items-start gap-4 md:gap-5">
+            <button
+              onClick={() => setCurrentScreen('profile')}
+              title="View Profile & Credentials"
+              className="relative shrink-0 group focus:outline-none"
+            >
+              <img
+                src={studentProfile.avatar}
+                alt={studentProfile.name}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallback) {
+                    target.dataset.fallback = 'true';
+                    target.src = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
+                  }
+                }}
+                className="h-16 w-16 md:h-20 md:w-20 rounded-2xl object-cover border-2 border-indigo-500/40 group-hover:border-indigo-400 shadow-md shadow-indigo-950/40 transition-all"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-[10px] text-white font-bold">
+                ✓
+              </div>
+            </button>
+
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-300 border border-indigo-500/30">
+                  <Sparkles className="h-3.5 w-3.5 text-indigo-400" /> Smart Placement & Career Intelligence
+                </span>
+                <span className="rounded-full bg-slate-800/80 px-2.5 py-0.5 text-xs text-slate-300 border border-slate-700">
+                  {studentProfile.degree || 'B.Tech'} • {studentProfile.branch || 'Computer Science Engineering (CSE) – Core'} • Academic Year {studentProfile.academicYear || '2024–2028'} • CGPA {studentProfile.cgpa}/10
+                </span>
+              </div>
+              <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                Welcome back, {studentProfile.name}
+              </h1>
+              <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                Targeting <span className="font-semibold text-white">{studentProfile.targetRole}</span>. 
+                Your predictive ML placement likelihood is currently <span className="font-semibold text-emerald-400">{predictionResult.overallProbability}%</span> <span className="text-xs text-slate-400 font-normal">(Simulated Prediction)</span>. 
+                {predictionResult.simulationAdvice[0] || 'Keep pushing algorithms and system architecture.'}
+              </p>
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-              Welcome back, {studentProfile.name}
-            </h1>
-            <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Targeting <span className="font-semibold text-white">{studentProfile.targetRole}</span>. 
-              Your predictive ML placement likelihood is currently <span className="font-semibold text-emerald-400">{predictionResult.overallProbability}%</span> <span className="text-xs text-slate-400 font-normal">(Simulated Prediction)</span>. 
-              {predictionResult.simulationAdvice[0] || 'Keep pushing algorithms and system architecture.'}
-            </p>
           </div>
 
           {/* Quick action CTA buttons */}

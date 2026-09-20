@@ -39,7 +39,7 @@ export const ProjectRecommendationsScreen: React.FC = () => {
               </span>
             </div>
             <p className="text-xs md:text-sm text-slate-400 mt-1">
-              Move beyond generic CRUD clones. These capstones demonstrate concurrency, distributed fault-tolerance, and high-throughput architectural trade-offs.
+              Move beyond toy tutorials. These capstones demonstrate high-performance model architectures, vector indexing, distributed training, and low-latency inference pipelines aligned with AI/ML Engineer standards.
             </p>
           </div>
 

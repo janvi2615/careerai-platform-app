@@ -1,13 +1,19 @@
 import { ResumeReport, ResumeAuditItem, JobRole } from '../types';
 
 const ROLE_KEYWORDS: Record<JobRole, string[]> = {
+  'AI/ML Engineer': [
+    'Python', 'NumPy', 'Pandas', 'Matplotlib', 'Statistics', 'SQL', 
+    'Machine Learning', 'Deep Learning', 'PyTorch', 'TensorFlow', 
+    'Scikit-Learn', 'NLP', 'Transformers', 'Generative AI', 'MLOps', 'FastAPI', 'Docker'
+  ],
+  'Machine Learning / AI Engineer': [
+    'Python', 'NumPy', 'Pandas', 'Matplotlib', 'Statistics', 'SQL', 
+    'Machine Learning', 'Deep Learning', 'PyTorch', 'TensorFlow', 
+    'Scikit-Learn', 'NLP', 'Transformers', 'Generative AI', 'MLOps', 'FastAPI', 'Docker'
+  ],
   'Full Stack Software Engineer': [
     'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'REST API', 
     'GraphQL', 'AWS', 'CI/CD', 'Git', 'Tailwind', 'Microservices', 'Unit Testing', 'Jest'
-  ],
-  'Machine Learning / AI Engineer': [
-    'Python', 'PyTorch', 'TensorFlow', 'Scikit-Learn', 'Transformers', 'FastAPI', 
-    'Docker', 'Pandas', 'NumPy', 'MLOps', 'Vector DB', 'RAG', 'LLM', 'Fine-Tuning', 'GPU'
   ],
   'Cloud & DevOps Engineer': [
     'Kubernetes', 'Docker', 'Terraform', 'AWS', 'GCP', 'CI/CD', 'Linux', 
@@ -38,7 +44,7 @@ export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeR
   const lowerText = text.toLowerCase();
 
   // 1. Keyword analysis
-  const targetKeywords = ROLE_KEYWORDS[targetRole] || ROLE_KEYWORDS['Full Stack Software Engineer'];
+  const targetKeywords = ROLE_KEYWORDS[targetRole] || ROLE_KEYWORDS['AI/ML Engineer'];
   const matchedKeywords: string[] = [];
   const missingKeywords: string[] = [];
 
@@ -155,32 +161,36 @@ janvirathore2603@gmail.com
 
 EDUCATION
 B.Tech in Computer Science Engineering (CSE) – Core
-Academic Year: 2024–2025 | CGPA: 8.5 / 10.0
+Academic Year: 2024–2028 | CGPA: 8.5 / 10.0
 
 TECHNICAL SKILLS
-Languages: Java, C++, TypeScript, JavaScript, Python, SQL
-Frontend: React, Next.js, Redux Toolkit, Tailwind CSS, HTML5/CSS3
-Backend & DB: Node.js, Express, PostgreSQL, Redis, MongoDB, RESTful APIs
-Tools & Cloud: Git, Docker, AWS (S3, EC2), Postman, Jest, Linux, CI/CD Actions
+Languages: Python, SQL, C++, Java, TypeScript
+Machine Learning & Data Science: NumPy, Pandas, Matplotlib, Seaborn, Scikit-Learn, Statistics, Feature Engineering
+Deep Learning & NLP: PyTorch, TensorFlow, Transformers, Hugging Face, NLP, Generative AI, LLMs, Vector Databases
+MLOps & Backend: FastAPI, Docker, MLflow, REST APIs, PostgreSQL, Redis, Git, Linux, CI/CD Actions
 
 WORK EXPERIENCE
-Software Development Intern (May 2024 – July 2024)
-• Architected scalable microservice in Node.js and TypeScript handling automated candidate assessment evaluations.
-• Integrated Redis caching layer to store session tokens and leaderboard queries, reducing p95 database response latency by 44%.
-• Authored comprehensive unit and integration tests with Jest, elevating backend test coverage from 58% to 86%.
-• Collaborated in an agile scrum team of 8 engineers; deployed feature releases via Docker and GitHub Actions CI/CD pipelines.
+Machine Learning Engineering Intern (May 2024 – July 2024)
+• Engineered automated data preprocessing and feature extraction pipeline using Python, Pandas, and NumPy for multimodal telemetry.
+• Deployed real-time model inference service using FastAPI and Docker, achieving sub-45ms latency and supporting 800+ concurrent requests.
+• Implemented automated model validation with Scikit-Learn cross-validation, improving classification F1-score from 0.78 to 0.89.
+• Integrated statistical drift monitoring scripts with Matplotlib logging to visualize data distribution shifts across weekly training runs.
 
 PROJECTS
-CareerAI – Smart Career Intelligence & Placement Predictor (React, TypeScript, Node.js, Tailwind, ML Service)
-• Designed and implemented full-stack career platform delivering machine-learning driven campus placement likelihood scores with 92% confidence.
-• Built responsive ATS resume analyzer evaluating action verb density, quantification metrics, and missing technical stack requirements.
-• Implemented client-side state architecture with real-time recalculation supporting zero-latency filter operations across 500+ coding challenges.
+CareerAI – Placement Prediction & Career Intelligence Engine (Python, Scikit-Learn, FastAPI, React, Docker)
+• Architected predictive placement machine learning engine utilizing gradient-boosted decision trees, predicting campus hiring odds with 92% confidence.
+• Built end-to-end vector search RAG pipeline comparing candidate resumes against company job descriptions using semantic embeddings.
+• Containerized the complete ML scoring microservice with Docker and automated testing pipelines for zero-downtime deployment.
 
-Distributed Key-Value Store (C++, POSIX Sockets, Multithreading)
-• Engineered a distributed in-memory key-value cache engine from scratch leveraging custom Raft consensus mechanism.
-• Benchmarked performance with Apache Bench, successfully processing 24,000 concurrent read/write transactions per second.
+Multimodal Defect Classification & Explainable AI (PyTorch, TorchVision, OpenCV, Grad-CAM)
+• Trained deep convolutional neural network (CNN) in PyTorch to classify manufacturing surface defects with 96.8% test accuracy.
+• Generated Grad-CAM visual heatmaps explaining network attention regions and reducing false-positive review cycles by 38%.
+
+Distributed Feature Store & Low-Latency Cache (Python, Redis, PostgreSQL, SQL)
+• Implemented an in-memory feature cache for high-velocity real-time ML inference, maintaining feature staleness under 5 seconds.
+• Optimized complex SQL analytical aggregations and indexing routines, reducing database query execution times by 42%.
 
 ACHIEVEMENTS & CODING
-• Solved 300+ problems across DP, Graphs, and Advanced Data Structures on algorithmic platforms.
+• Solved 315+ problems across Algorithms, Graphs, DP, and Mathematical computation on algorithmic platforms.
 • Finalist at National Smart India Hackathon (Top collegiate submission).
 `;

@@ -1,6 +1,7 @@
 export type CollegeTier = 'Tier 1' | 'Tier 2' | 'Tier 3';
 
 export type JobRole = 
+  | 'AI/ML Engineer'
   | 'Full Stack Software Engineer'
   | 'Machine Learning / AI Engineer'
   | 'Cloud & DevOps Engineer'
@@ -129,7 +130,7 @@ export interface RoadmapPhase {
 export interface RecommendedProject {
   id: string;
   title: string;
-  badge: 'High Recruiter Impact' | 'System Architecture' | 'Full-Stack Star' | 'AI Showcase';
+  badge: 'High Recruiter Impact' | 'System Architecture' | 'Full-Stack Star' | 'AI Showcase' | 'Generative AI Star' | 'MLOps & Systems' | 'Computer Vision' | 'NLP & Transformers';
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
   estimatedWeeks: number;
   overview: string;

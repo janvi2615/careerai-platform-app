@@ -10,19 +10,19 @@ import {
 } from '../types';
 
 export const INITIAL_STUDENT_PROFILE: StudentProfile = {
-  id: 'usr_janhvi_2025',
+  id: 'usr_janhvi_2028',
   name: 'Janhvi Rathore',
   email: 'janvirathore2603@gmail.com',
-  avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+  avatar: '/screen.png',
   rollNumber: '',
   degree: 'B.Tech',
   branch: 'Computer Science Engineering (CSE) – Core',
   department: 'Computer Science Engineering (CSE) – Core',
-  academicYear: '2024–2025',
-  graduationYear: 2025,
+  academicYear: '2024–2028',
+  graduationYear: 2028,
   cgpa: 8.5,
   collegeTier: 'Tier 1',
-  targetRole: 'Full Stack Software Engineer',
+  targetRole: 'AI/ML Engineer',
   dsaRating: 1720,
   problemsSolved: 315,
   internshipsCount: 1,
@@ -32,22 +32,22 @@ export const INITIAL_STUDENT_PROFILE: StudentProfile = {
   githubUrl: '',
   linkedinUrl: '',
   portfolioUrl: '',
-  bio: 'B.Tech Computer Science Engineering (CSE) student passionate about modern software development, data structures, and building scalable tech solutions.',
+  bio: 'B.Tech Computer Science Engineering (CSE) student passionate about Artificial Intelligence, Machine Learning, deep neural architectures, and data structures.',
   skills: [
+    { name: 'Python Programming', level: 88, category: 'language', verified: true },
     { name: 'Data Structures & Algorithms', level: 86, category: 'core_cs', verified: true },
-    { name: 'JavaScript & TypeScript', level: 90, category: 'language', verified: true },
-    { name: 'React & Next.js', level: 88, category: 'framework', verified: true },
-    { name: 'Node.js & Express', level: 82, category: 'framework', verified: true },
-    { name: 'PostgreSQL & SQL', level: 78, category: 'core_cs', verified: true },
-    { name: 'System Design (LLD/HLD)', level: 64, category: 'core_cs', verified: false },
-    { name: 'Docker & Containerization', level: 72, category: 'cloud_tool', verified: true },
-    { name: 'Redis Caching', level: 68, category: 'core_cs', verified: false },
-    { name: 'Operating Systems & Concurrency', level: 75, category: 'core_cs', verified: true },
-    { name: 'DBMS & Query Optimization', level: 80, category: 'core_cs', verified: true },
-    { name: 'Kubernetes & Cloud Infra', level: 45, category: 'cloud_tool', verified: false },
-    { name: 'Technical Communication', level: 85, category: 'soft_skill', verified: true },
+    { name: 'SQL & Relational Databases', level: 82, category: 'core_cs', verified: true },
+    { name: 'NumPy & Pandas (Data Analysis)', level: 80, category: 'framework', verified: true },
+    { name: 'Probability & Statistics for ML', level: 76, category: 'core_cs', verified: true },
+    { name: 'Machine Learning Algorithms (Scikit-Learn)', level: 74, category: 'core_cs', verified: false },
+    { name: 'Data Visualization (Matplotlib & Seaborn)', level: 78, category: 'framework', verified: true },
+    { name: 'Deep Learning (PyTorch)', level: 66, category: 'framework', verified: false },
+    { name: 'Natural Language Processing (NLP) & Transformers', level: 60, category: 'framework', verified: false },
+    { name: 'Generative AI & Vector Search (RAG)', level: 62, category: 'framework', verified: false },
+    { name: 'ML Model Deployment (FastAPI & Docker)', level: 56, category: 'cloud_tool', verified: false },
+    { name: 'Technical Communication & Research', level: 85, category: 'soft_skill', verified: true },
   ],
-  targetCompanies: ['Google', 'Microsoft', 'Amazon', 'Razorpay', 'CRED', 'Atlassian', 'Swiggy', 'Zomato']
+  targetCompanies: ['Google DeepMind', 'Microsoft AI', 'Amazon AWS AI', 'NVIDIA', 'Razorpay AI', 'CRED', 'Swiggy Data Science', 'Atlassian']
 };
 
 export interface RoleIntelligenceInfo {
@@ -65,9 +65,21 @@ export interface RoleIntelligenceInfo {
 
 export const ROLE_INTELLIGENCE_CATALOG: RoleIntelligenceInfo[] = [
   {
+    role: 'AI/ML Engineer',
+    category: 'Artificial Intelligence & Machine Learning',
+    matchScore: 94,
+    averageCtcLPA: { min: 18, max: 44 },
+    growthIndex: '+44% YoY',
+    demandTrend: 'Surging',
+    openingsIndex: 98,
+    topCompanies: ['Google DeepMind', 'Microsoft AI', 'Amazon AWS AI', 'NVIDIA', 'Razorpay AI', 'CRED'],
+    primaryStack: ['Python', 'NumPy', 'Pandas', 'PyTorch', 'Transformers', 'FastAPI', 'MLOps', 'Vector DBs'],
+    summary: 'High-growth sector focused on training, fine-tuning, and deploying modern machine learning, deep learning, NLP, and generative AI models into low-latency production pipelines.'
+  },
+  {
     role: 'Full Stack Software Engineer',
     category: 'Software Engineering',
-    matchScore: 92,
+    matchScore: 88,
     averageCtcLPA: { min: 14, max: 32 },
     growthIndex: '+28% YoY',
     demandTrend: 'Surging',
@@ -141,234 +153,244 @@ export const ROLE_INTELLIGENCE_CATALOG: RoleIntelligenceInfo[] = [
 export const INITIAL_RECOMMENDED_PROJECTS: RecommendedProject[] = [
   {
     id: 'proj_1',
-    title: 'Distributed In-Memory Cache & Consensus Engine',
-    badge: 'System Architecture',
+    title: 'End-to-End Multimodal RAG with Vector Search & Guardrails',
+    badge: 'Generative AI Star',
     difficulty: 'Advanced',
     estimatedWeeks: 3,
-    overview: 'Build a distributed in-memory cache system inspired by Redis and Raft consensus. Supports multi-node cluster replication, heartbeat failover, LRU eviction, and RESP protocol emulation.',
-    technologies: ['Go or C++', 'TCP Sockets', 'Raft Protocol', 'Concurrency', 'Docker'],
+    overview: 'Build an enterprise-grade Retrieval-Augmented Generation (RAG) platform using semantic embeddings, vector index partitioning, hybrid BM25 + dense re-ranking, and hallucination guardrails.',
+    technologies: ['Python', 'FastAPI', 'PyTorch', 'Qdrant / Pinecone', 'LangChain', 'Docker'],
     keyArchitecturePoints: [
-      'Custom implementation of Raft leader election and log replication',
-      'Thread-safe concurrent hash map with lock stripping for high write throughput',
-      'Configurable LRU/LFU memory eviction policy with bounded heap memory footprint'
+      'Hybrid sparse-dense retrieval pipeline with Cross-Encoder re-ranking for 94% precision',
+      'Asynchronous FastAPI streaming response pipeline with Pydantic JSON schema guardrails',
+      'Chunking optimization strategy with sliding window token overlaps and metadata filtering'
     ],
-    resumeBulletExample: 'Architected distributed in-memory cache in Go handling 22,000 req/sec with Raft consensus, maintaining 99.99% data consistency during simulated node failovers.',
-    recruiterTakeaway: 'Proves to Tier-1 hiring committees that candidate understands low-level concurrency, race conditions, distributed fault-tolerance, and network protocols.',
-    githubTemplatePrompt: 'Distributed key-value store with Raft consensus, CLI client, and Docker Compose 3-node cluster'
+    resumeBulletExample: 'Architected multimodal RAG platform in Python & FastAPI serving 600 req/min with sub-180ms vector latency using Qdrant and hybrid re-ranking, reducing hallucination by 42%.',
+    recruiterTakeaway: 'Demonstrates deep hands-on mastery of production LLM pipelines, vector databases, chunking strategies, and low-latency API architecture.',
+    githubTemplatePrompt: 'FastAPI + Qdrant multimodal RAG repository with cross-encoder re-ranking and Docker compose environment'
   },
   {
     id: 'proj_2',
-    title: 'Enterprise Event-Driven Microservices E-Commerce Platform',
-    badge: 'Full-Stack Star',
-    difficulty: 'Intermediate',
+    title: 'Real-Time Distributed MLOps Pipeline & Drift Monitoring',
+    badge: 'MLOps & Systems',
+    difficulty: 'Advanced',
     estimatedWeeks: 4,
-    overview: 'Production-ready e-commerce platform decoupling auth, orders, inventory, and payment microservices via Apache Kafka event streaming, with Redis caching and Stripe webhooks.',
-    technologies: ['React', 'TypeScript', 'Node.js', 'Kafka', 'PostgreSQL', 'Redis', 'Docker'],
+    overview: 'Production machine learning pipeline ingesting streaming event data, computing real-time features, running low-latency model inference, and tracking statistical concept drift and data distribution shift.',
+    technologies: ['Python', 'Scikit-Learn', 'FastAPI', 'Docker', 'MLflow', 'Pandas', 'NumPy'],
     keyArchitecturePoints: [
-      'Event-driven communication preventing cascade failures during flash sales',
-      'Optimistic locking on inventory database to eliminate double-booking race conditions',
-      'Idempotent payment webhook consumer with distributed transaction rollback'
+      'Automated feature store with Pandas and NumPy vectorization handling real-time inference payloads',
+      'Population Stability Index (PSI) and Kolmogorov-Smirnov statistical tests for data drift alerting',
+      'Containerized inference microservice packaged with Docker and monitored via MLflow model registry'
     ],
-    resumeBulletExample: 'Engineered event-driven order processing pipeline with Kafka & Node.js, eliminating database locks and supporting 1,500 checkout operations per second.',
-    recruiterTakeaway: 'Demonstrates deep understanding of enterprise architecture, message brokers, caching strategies, and robust distributed state management.',
-    githubTemplatePrompt: 'Microservices mono-repo with Docker compose, Kafka event bus, PostgreSQL with Prisma, and Next.js frontend'
+    resumeBulletExample: 'Engineered automated MLOps inference engine in Python handling 1,200 req/sec, integrating real-time Kolmogorov-Smirnov drift detection to trigger automated re-training workflows.',
+    recruiterTakeaway: 'Proves to hiring managers that candidate understands production engineering, continuous model reliability, telemetry, and automated ML lifecycle management.',
+    githubTemplatePrompt: 'MLOps microservice with Scikit-Learn model registry, FastAPI serving, MLflow tracking, and Docker Compose'
   },
   {
     id: 'proj_3',
-    title: 'AI Multi-Agent Placement & Resume Intelligence Copilot',
-    badge: 'AI Showcase',
+    title: 'Deep Learning Vision Classifier with Explainable AI',
+    badge: 'Computer Vision',
     difficulty: 'Intermediate',
     estimatedWeeks: 3,
-    overview: 'Context-aware intelligence platform that parses PDFs using semantic embeddings, conducts simulated live technical voice/text interview rounds, and calculates real-time ATS match scores.',
-    technologies: ['React', 'TypeScript', 'Python FastAPI', 'Vector DB', 'Gemini / LLM', 'Tailwind'],
+    overview: 'Train and optimize a deep Convolutional Neural Network (CNN) and Vision Transformer for high-accuracy defect detection, utilizing transfer learning, data augmentation, and Grad-CAM visual interpretability.',
+    technologies: ['PyTorch', 'TorchVision', 'Python', 'OpenCV', 'Matplotlib', 'FastAPI', 'Docker'],
     keyArchitecturePoints: [
-      'Retrieval-Augmented Generation (RAG) comparing applicant resume against company JD vectors',
-      'Streaming token response architecture with automated JSON structural validation',
-      'Client-side state hydration with offline persistence and encrypted local caching'
+      'Transfer learning with PyTorch ResNet-50 backbone fine-tuned on custom industrial dataset',
+      'Explainable AI via Grad-CAM generating activation heatmaps verifying model decision boundaries',
+      'TensorRT/TorchScript model quantization reducing FP32 weights to INT8 with 3.2x inference speedup'
     ],
-    resumeBulletExample: 'Created full-stack AI career intelligence copilot utilizing semantic vector search and LLMs, scoring 94% alignment with actual campus recruiter hiring benchmarks.',
-    recruiterTakeaway: 'Directly aligns with the current generative AI wave while demonstrating solid web engineering fundamentals and API design discipline.',
-    githubTemplatePrompt: 'FastAPI + Next.js template with Gemini API integration, Pinecone/Chroma vector search, and resume PDF parser'
+    resumeBulletExample: 'Trained PyTorch CNN achieving 97.4% accuracy on image classification; integrated Grad-CAM visual attribution to highlight critical feature activations for domain experts.',
+    recruiterTakeaway: 'Shows strong foundation in deep neural architectures, PyTorch tensor manipulation, model interpretability, and practical optimization.',
+    githubTemplatePrompt: 'PyTorch Vision Classifier with Grad-CAM heatmap visualization, FastAPI endpoint, and Streamlit demo interface'
   },
   {
     id: 'proj_4',
-    title: 'Collaborative Real-Time Whiteboard & Diagramming Canvas',
-    badge: 'High Recruiter Impact',
-    difficulty: 'Advanced',
-    estimatedWeeks: 4,
-    overview: 'High-performance interactive vector drawing canvas supporting real-time multi-user cursor tracking, shape serialization, conflict resolution via CRDTs, and zero-lag rendering.',
-    technologies: ['TypeScript', 'HTML5 Canvas / WebGL', 'WebSockets', 'Yjs (CRDT)', 'Node.js'],
+    title: 'NLP Domain Summarizer & Sentiment Engine with Fine-Tuning (LoRA)',
+    badge: 'NLP & Transformers',
+    difficulty: 'Intermediate',
+    estimatedWeeks: 3,
+    overview: 'Fine-tune a lightweight open-weights Large Language Model using Parameter-Efficient Fine-Tuning (PEFT/LoRA) for financial sentiment analysis and multi-document summarization.',
+    technologies: ['Python', 'Hugging Face Transformers', 'PEFT (LoRA)', 'PyTorch', 'Pandas', 'FastAPI'],
     keyArchitecturePoints: [
-      'Spatial indexing using R-Trees for instantaneous click detection on 10,000+ objects',
-      'Conflict-Free Replicated Data Types (CRDTs) guaranteeing eventual consistency offline',
-      'Binary WebSocket protocol packing vector updates into compact byte buffers'
+      'Low-Rank Adaptation (LoRA) reducing trainable parameters by 98% while preserving benchmark accuracy',
+      'Custom tokenization and masking pipeline handling multi-document domain vocabularies',
+      'Inference optimization with FlashAttention-2 and 4-bit/8-bit QLoRA weight quantization'
     ],
-    resumeBulletExample: 'Engineered collaborative whiteboard supporting 50+ simultaneous peers with sub-15ms delta synchronization using Yjs CRDTs and WebSockets.',
-    recruiterTakeaway: 'Recruiters love canvas and real-time state synchronization projects because they immediately stand out from generic CRUD clones.',
-    githubTemplatePrompt: 'HTML5 Canvas multi-user room with WebSockets server and Yjs state synchronization'
+    resumeBulletExample: 'Fine-tuned open-source Transformer model using PEFT/LoRA on 40,000 domain documents, achieving 91.2% ROUGE-L score with 75% lower GPU training memory overhead.',
+    recruiterTakeaway: 'Highlights competence in transformer fine-tuning, parameter efficiency, evaluation metrics, and practical resource-conscious model training.',
+    githubTemplatePrompt: 'Hugging Face LoRA fine-tuning script with PyTorch, automated ROUGE evaluation, and FastAPI serving wrapper'
   }
 ];
 
 export const INITIAL_ROADMAP_PHASES: RoadmapPhase[] = [
   {
     phaseNumber: 1,
-    phaseTitle: 'Algorithmic Foundations & Core CS Review',
+    phaseTitle: 'Mathematics, Python & Exploratory Data Analysis (EDA)',
     durationWeeks: 'Weeks 1 - 3',
-    goal: 'Master high-frequency campus placement DSA patterns and core OS/DBMS/CN questions.',
+    goal: 'Master vectorized scientific computing, foundational linear algebra, probability, and exploratory data analysis.',
     tasks: [
       {
         id: 't_1',
-        title: 'Two Pointers & Sliding Window Mastery',
-        description: 'Solve 15 essential problems including Longest Substring Without Repeating Characters, Minimum Window Substring, and 3Sum.',
+        title: 'Vectorized NumPy & Data Manipulation with Pandas',
+        description: 'Practice multi-dimensional array operations, broadcasting, grouping, aggregations, and missing value handling on tabular datasets.',
         completed: true,
         estimatedHours: 8,
-        resourceTitle: 'NeetCode Roadmap - Sliding Window Patterns',
-        resourceUrl: 'https://leetcode.com',
+        resourceTitle: 'NumPy & Pandas for Machine Learning - Official Tutorials',
+        resourceUrl: 'https://numpy.org',
         type: 'coding'
       },
       {
         id: 't_2',
-        title: 'Operating Systems: Threads, Deadlocks & Paging',
-        description: 'Review critical interview questions: CPU scheduling algorithms, virtual memory, paging vs segmentation, mutex vs semaphore.',
+        title: 'Probability, Statistics & Linear Algebra for ML',
+        description: 'Review eigenvalues, eigenvectors, matrix decompositions, Bayes theorem, probability distributions, hypothesis testing, and p-values.',
         completed: true,
-        estimatedHours: 6,
-        resourceTitle: 'GeeksforGeeks Top 50 OS Interview Questions',
-        resourceUrl: 'https://geeksforgeeks.org',
+        estimatedHours: 8,
+        resourceTitle: 'Mathematics for Machine Learning (Deisenroth / 3Blue1Brown)',
+        resourceUrl: 'https://mml-book.github.io',
         type: 'concept'
       },
       {
         id: 't_3',
-        title: 'Binary Trees, BST & DFS/BFS Traversals',
-        description: 'Master Lowest Common Ancestor, Binary Tree Maximum Path Sum, and Serialize/Deserialize Binary Tree.',
+        title: 'Exploratory Data Analysis & Visualization with Matplotlib',
+        description: 'Build comprehensive distribution plots, heatmaps, boxplots, and correlation matrices to identify outliers and collinearity.',
         completed: true,
-        estimatedHours: 10,
-        resourceTitle: 'Striver SDE Sheet - Trees & Traversal',
-        resourceUrl: 'https://takeuforward.org',
-        type: 'coding'
+        estimatedHours: 6,
+        resourceTitle: 'Matplotlib & Seaborn Data Visualization Mastery',
+        resourceUrl: 'https://matplotlib.org',
+        type: 'concept'
       },
       {
         id: 't_4',
-        title: 'DBMS Indexing & ACID Transactions Deep Dive',
-        description: 'B-Trees vs B+ Trees, Normalization forms (1NF to BCNF), Isolation levels, and SQL query tuning.',
+        title: 'SQL for Feature Extraction & Data Wrangling',
+        description: 'Master window functions, CTEs, rollups, and complex joins to query large datasets for machine learning feature pipelines.',
         completed: false,
         estimatedHours: 6,
-        resourceTitle: 'CMU Database Systems Video Lectures',
-        resourceUrl: 'https://youtube.com',
-        type: 'concept'
+        resourceTitle: 'Advanced SQL Query Optimization & Window Functions',
+        resourceUrl: 'https://mode.com/sql-tutorial/',
+        type: 'coding'
       }
     ]
   },
   {
     phaseNumber: 2,
-    phaseTitle: 'Advanced Data Structures & Online Assessment Speed',
+    phaseTitle: 'Classical Machine Learning & Feature Engineering',
     durationWeeks: 'Weeks 4 - 6',
-    goal: 'Conquer Dynamic Programming, Graphs, and timed online assessment (OA) mock tests.',
+    goal: 'Conquer supervised and unsupervised learning, hyperparameter tuning, cross-validation, and algorithmic problem solving.',
     tasks: [
       {
         id: 't_5',
-        title: 'Graphs: Dijkstra, Topological Sort & Disjoint Set Union',
-        description: 'Network Delay Time, Course Schedule I & II, Number of Connected Components, Word Ladder.',
+        title: 'Supervised Learning: Regressors, Decision Trees & XGBoost',
+        description: 'Implement linear models, logistic regression, random forests, and gradient-boosted trees using Scikit-Learn and XGBoost.',
         completed: true,
         estimatedHours: 12,
-        resourceTitle: 'Graph Theory Algorithms & Practice on LeetCode',
-        resourceUrl: 'https://leetcode.com',
+        resourceTitle: 'Scikit-Learn Machine Learning Guide & Hands-On Labs',
+        resourceUrl: 'https://scikit-learn.org',
         type: 'coding'
       },
       {
         id: 't_6',
-        title: 'Dynamic Programming: 1D & 2D Grid Patterns',
-        description: 'Coin Change, Longest Increasing Subsequence, 0/1 Knapsack, Edit Distance, Maximal Square.',
+        title: 'Unsupervised Learning: K-Means & PCA Dimensionality Reduction',
+        description: 'Implement clustering, t-SNE, and Principal Component Analysis for high-dimensional feature compression and anomaly detection.',
         completed: false,
-        estimatedHours: 14,
-        resourceTitle: 'Dynamic Programming Patterns by Sean Prashad',
-        resourceUrl: 'https://leetcode.com',
-        type: 'coding'
+        estimatedHours: 10,
+        resourceTitle: 'Dimensionality Reduction & Unsupervised Learning Primer',
+        resourceUrl: 'https://scikit-learn.org',
+        type: 'concept'
       },
       {
         id: 't_7',
-        title: 'Participate in 3 Timed Virtual Contest Sessions',
-        description: 'Simulate 90-minute 4-problem company tests under strict exam conditions to build time management.',
+        title: 'Model Evaluation, Bias-Variance Tradeoff & Regularization',
+        description: 'Master precision, recall, F1, ROC-AUC, cross-validation strategies, and L1 (Lasso) vs L2 (Ridge) penalty mathematics.',
         completed: false,
-        estimatedHours: 6,
-        resourceTitle: 'LeetCode Weekly / Biweekly Contest Simulator',
-        resourceUrl: 'https://leetcode.com/contest',
+        estimatedHours: 8,
+        resourceTitle: 'Model Selection and Evaluation in Scikit-Learn',
+        resourceUrl: 'https://scikit-learn.org',
+        type: 'concept'
+      },
+      {
+        id: 't_8',
+        title: 'Timed Campus Assessment Coding & Algorithmic Practice',
+        description: 'Solve LeetCode Top 100 Liked problems with emphasis on two pointers, graphs, binary search, and dynamic programming.',
+        completed: false,
+        estimatedHours: 10,
+        resourceTitle: 'LeetCode Weekly Assessment Simulator',
+        resourceUrl: 'https://leetcode.com',
         type: 'mock'
       }
     ]
   },
   {
     phaseNumber: 3,
-    phaseTitle: 'System Design & High-Impact Capstone Project',
+    phaseTitle: 'Deep Learning, NLP & Generative AI Architectures',
     durationWeeks: 'Weeks 7 - 9',
-    goal: 'Acquire Low-Level Design (OOP patterns) and High-Level Design (caching, load balancers, rate limiters).',
+    goal: 'Build neural networks in PyTorch, master transformers, and implement retrieval-augmented generation (RAG) systems.',
     tasks: [
       {
-        id: 't_8',
-        title: 'Object-Oriented Design (LLD): Parking Lot & Tic-Tac-Toe',
-        description: 'Apply SOLID principles, Factory, Strategy, Observer, and Singleton design patterns in code.',
-        completed: false,
-        estimatedHours: 8,
-        resourceTitle: 'Grokking Low Level Design (LLD)',
-        resourceUrl: 'https://github.com',
-        type: 'concept'
-      },
-      {
         id: 't_9',
-        title: 'High-Level Design (HLD): URL Shortener & Rate Limiter',
-        description: 'Capacity estimation, hashing algorithms, Redis sliding-window counter, database sharding.',
+        title: 'PyTorch Deep Learning & Neural Network Backpropagation',
+        description: 'Build custom neural architectures with nn.Module, autograd tensors, loss functions, learning rate schedulers, and DataLoader pipelines.',
         completed: false,
-        estimatedHours: 10,
-        resourceTitle: 'System Design Primer by Donne Martin',
-        resourceUrl: 'https://github.com/donnemartin/system-design-primer',
-        type: 'concept'
+        estimatedHours: 12,
+        resourceTitle: 'PyTorch Deep Learning: A 60 Minute Blitz',
+        resourceUrl: 'https://pytorch.org',
+        type: 'coding'
       },
       {
         id: 't_10',
-        title: 'Deploy Capstone Microservices Project to Cloud',
-        description: 'Host with custom domain, automated GitHub Actions CI/CD, and live monitoring dashboards.',
+        title: 'Transformers, Self-Attention & Hugging Face Ecosystem',
+        description: 'Understand query-key-value self-attention, positional encoding, BERT vs GPT architectures, and fine-tuning with PEFT/LoRA.',
         completed: false,
-        estimatedHours: 16,
-        resourceTitle: 'Full Stack Deployment Playbook',
-        resourceUrl: 'https://vercel.com',
+        estimatedHours: 12,
+        resourceTitle: 'Hugging Face NLP & Transformer Architecture Course',
+        resourceUrl: 'https://huggingface.co/course',
+        type: 'concept'
+      },
+      {
+        id: 't_11',
+        title: 'Generative AI & Vector Search (RAG Pipelines)',
+        description: 'Implement semantic vector search using LangChain/LlamaIndex, chunking strategies, embeddings, and vector databases (Qdrant/Pinecone).',
+        completed: false,
+        estimatedHours: 14,
+        resourceTitle: 'Production RAG Playbook & Vector Search Optimization',
+        resourceUrl: 'https://docs.langchain.com',
         type: 'project'
       }
     ]
   },
   {
     phaseNumber: 4,
-    phaseTitle: 'Mock Interviews, Resume Polish & HR Prep',
+    phaseTitle: 'MLOps, Model Serving & AI/ML Interview Mastery',
     durationWeeks: 'Weeks 10 - 12',
-    goal: 'Perfect interview communication, behavioral STAR method answers, and company-specific rounds.',
+    goal: 'Package and deploy models with FastAPI and Docker, master ML system design, and excel in technical mock rounds.',
     tasks: [
       {
-        id: 't_11',
-        title: 'Resume ATS Overhaul with Metric Benchmarks',
-        description: 'Re-write all experience bullets with quantifiable metrics and targeted keywords.',
-        completed: true,
-        estimatedHours: 4,
-        resourceTitle: 'CareerAI Resume Scorer',
-        resourceUrl: '#resume',
+        id: 't_12',
+        title: 'Model Packaging & REST Serving with FastAPI & Docker',
+        description: 'Build low-latency inference microservice with FastAPI, Pydantic validation, multi-worker Uvicorn, and containerized Docker environments.',
+        completed: false,
+        estimatedHours: 10,
+        resourceTitle: 'Made With ML - MLOps Production Packaging Guide',
+        resourceUrl: 'https://madewithml.com',
+        type: 'project'
+      },
+      {
+        id: 't_13',
+        title: 'Machine Learning System Design: Recommendation & Search',
+        description: 'Design large-scale systems: 2-stage recommendation (retrieval + ranking), feature stores, offline/online metrics, and drift monitoring.',
+        completed: false,
+        estimatedHours: 8,
+        resourceTitle: 'Machine Learning System Design Interview Primer',
+        resourceUrl: 'https://github.com',
         type: 'concept'
       },
       {
-        id: 't_12',
-        title: 'Complete 3 Live Peer/AI Mock Technical Interviews',
-        description: 'Solve Medium/Hard problems out loud while communicating edge cases and time complexities.',
+        id: 't_14',
+        title: 'AI/ML Technical Mock Interviews & Resume Metric Alignment',
+        description: 'Participate in mock technical rounds explaining model trade-offs, gradient descent mechanics, and quantifiable project impact.',
         completed: false,
         estimatedHours: 6,
         resourceTitle: 'CareerAI Mock Interview Simulator',
         resourceUrl: '#mock',
         type: 'mock'
-      },
-      {
-        id: 't_13',
-        title: 'Behavioral Preparation with STAR Stories',
-        description: 'Prepare 5 compelling stories: leadership, conflict resolution, technical roadblock, failure & comeback.',
-        completed: false,
-        estimatedHours: 5,
-        resourceTitle: 'Amazon Leadership Principles & Behavioral Mastery',
-        resourceUrl: 'https://amazon.jobs',
-        type: 'concept'
       }
     ]
   }
@@ -383,12 +405,60 @@ export const INITIAL_CODING_PROBLEMS: CodingProblem[] = [
     difficulty: 'Easy',
     status: 'Solved',
     timesRevised: 3,
-    notes: 'Used single-pass hash map for O(n) time and O(n) space. Beware of duplicate elements.',
+    notes: 'Used single-pass hash map for O(n) time and O(n) space. High-frequency campus assessment staple.',
     problemUrl: 'https://leetcode.com/problems/two-sum/',
     frequencyInCampusRounds: 'Very High'
   },
   {
     id: 'cp_2',
+    title: 'Vector Dot Product & Cosine Similarity',
+    platform: 'LeetCode',
+    topic: 'Arrays & Hashing',
+    difficulty: 'Medium',
+    status: 'Solved',
+    timesRevised: 2,
+    notes: 'Sparse vector representation using hash maps or two pointers. Core calculation behind vector databases and semantic embedding retrieval.',
+    problemUrl: 'https://leetcode.com/problems/dot-product-of-two-sparse-vectors/',
+    frequencyInCampusRounds: 'Very High'
+  },
+  {
+    id: 'cp_3',
+    title: 'Course Schedule II (DAG Pipeline Order)',
+    platform: 'LeetCode',
+    topic: 'Trees & Graphs',
+    difficulty: 'Medium',
+    status: 'Solved',
+    timesRevised: 1,
+    notes: 'Kahns algorithm using in-degree array and queue. Essential for topological sort in data preprocessing and model execution graphs.',
+    problemUrl: 'https://leetcode.com/problems/course-schedule-ii/',
+    frequencyInCampusRounds: 'High'
+  },
+  {
+    id: 'cp_4',
+    title: 'Kth Largest Element in an Array (Quickselect)',
+    platform: 'LeetCode',
+    topic: 'Arrays & Hashing',
+    difficulty: 'Medium',
+    status: 'In Progress',
+    timesRevised: 1,
+    notes: 'Quickselect algorithm achieving O(n) average time. Fundamental for Top-K candidate generation in recommendation systems.',
+    problemUrl: 'https://leetcode.com/problems/kth-largest-element-in-an-array/',
+    frequencyInCampusRounds: 'Very High'
+  },
+  {
+    id: 'cp_5',
+    title: 'LRU Cache (Real-Time Feature Store)',
+    platform: 'LeetCode',
+    topic: 'System Design',
+    difficulty: 'Medium',
+    status: 'Solved',
+    timesRevised: 2,
+    notes: 'Hash map pointing to Doubly Linked List nodes for O(1) get and put operations. Used in ultra-low-latency ML inference feature caching.',
+    problemUrl: 'https://leetcode.com/problems/lru-cache/',
+    frequencyInCampusRounds: 'Very High'
+  },
+  {
+    id: 'cp_6',
     title: 'Trapping Rain Water',
     platform: 'LeetCode',
     topic: 'Two Pointers & Sliding Window',
@@ -398,54 +468,6 @@ export const INITIAL_CODING_PROBLEMS: CodingProblem[] = [
     notes: 'Two-pointer approach achieves O(1) extra space. Track leftMax and rightMax simultaneously.',
     problemUrl: 'https://leetcode.com/problems/trapping-rain-water/',
     frequencyInCampusRounds: 'Very High'
-  },
-  {
-    id: 'cp_3',
-    title: 'Course Schedule II (Topological Sort)',
-    platform: 'LeetCode',
-    topic: 'Trees & Graphs',
-    difficulty: 'Medium',
-    status: 'Solved',
-    timesRevised: 1,
-    notes: 'Kahns algorithm using in-degree array and queue. Cycle detection if visited count < numCourses.',
-    problemUrl: 'https://leetcode.com/problems/course-schedule-ii/',
-    frequencyInCampusRounds: 'High'
-  },
-  {
-    id: 'cp_4',
-    title: 'Coin Change (Fewest Coins)',
-    platform: 'LeetCode',
-    topic: 'Dynamic Programming',
-    difficulty: 'Medium',
-    status: 'In Progress',
-    timesRevised: 1,
-    notes: 'Bottom-up DP array dp[i] = min(dp[i], dp[i - coin] + 1). Initialize with infinity.',
-    problemUrl: 'https://leetcode.com/problems/coin-change/',
-    frequencyInCampusRounds: 'Very High'
-  },
-  {
-    id: 'cp_5',
-    title: 'LRU Cache Implementation',
-    platform: 'LeetCode',
-    topic: 'System Design',
-    difficulty: 'Medium',
-    status: 'Solved',
-    timesRevised: 2,
-    notes: 'Hash map of keys pointing to Doubly Linked List nodes for O(1) get and put operations.',
-    problemUrl: 'https://leetcode.com/problems/lru-cache/',
-    frequencyInCampusRounds: 'Very High'
-  },
-  {
-    id: 'cp_6',
-    title: 'Word Search II (Trie + Backtracking)',
-    platform: 'LeetCode',
-    topic: 'Trees & Graphs',
-    difficulty: 'Hard',
-    status: 'To Review',
-    timesRevised: 0,
-    notes: 'Build Prefix Tree (Trie) from word list, DFS with backtracking on matrix. Prune matched leaves.',
-    problemUrl: 'https://leetcode.com/problems/word-search-ii/',
-    frequencyInCampusRounds: 'Medium'
   },
   {
     id: 'cp_7',
@@ -461,13 +483,13 @@ export const INITIAL_CODING_PROBLEMS: CodingProblem[] = [
   },
   {
     id: 'cp_8',
-    title: 'Design Rate Limiter (Token Bucket)',
+    title: 'Design Real-Time Inference Rate Limiter',
     platform: 'GeeksForGeeks',
     topic: 'System Design',
     difficulty: 'Medium',
     status: 'To Review',
     timesRevised: 0,
-    notes: 'Token bucket vs sliding window counter in Redis. Handle concurrency race conditions with Lua scripts.',
+    notes: 'Token bucket vs sliding window counter in Redis. Protect GPU inference clusters from burst exhaustion.',
     problemUrl: 'https://github.com/donnemartin/system-design-primer',
     frequencyInCampusRounds: 'High'
   }
@@ -478,14 +500,14 @@ export const INITIAL_INTERVIEW_APPLICATIONS: InterviewApplication[] = [
     id: 'app_1',
     company: 'Razorpay',
     logo: '💳',
-    role: 'Software Development Engineer I (Backend)',
-    packageLPA: 22.0,
+    role: 'Machine Learning Engineer I (Risk & Fraud AI)',
+    packageLPA: 24.0,
     stage: 'Tech Round 2',
     appliedDate: '2025-08-14',
     nextRoundDate: 'Tomorrow, 3:30 PM',
-    nextRoundType: 'System Design & High-Throughput APIs',
+    nextRoundType: 'ML System Design & High-Throughput Inference',
     location: 'Bengaluru, India (Hybrid)',
-    notes: 'Cleared OA with 100% test cases. Round 1 covered LRU Cache & Multi-threaded producer-consumer.',
+    notes: 'Cleared OA with 100% test cases. Round 1 covered Vector Cosine Similarity & Gradient Descent convergence mechanics.',
     roundsCompleted: 2,
     totalRounds: 4
   },
@@ -493,14 +515,14 @@ export const INITIAL_INTERVIEW_APPLICATIONS: InterviewApplication[] = [
     id: 'app_2',
     company: 'Google',
     logo: '🌐',
-    role: 'Associate Software Engineer (Campus 2025)',
-    packageLPA: 38.5,
+    role: 'Associate AI/ML Engineer (Campus 2025)',
+    packageLPA: 42.0,
     stage: 'Online Assessment',
     appliedDate: '2025-08-20',
     nextRoundDate: 'Sept 24, 6:00 PM',
     nextRoundType: 'Google Online Challenge (GOC)',
     location: 'Hyderabad / Bengaluru',
-    notes: 'Referral confirmed by Senior Staff Engineer. 2 Coding questions in 60 minutes.',
+    notes: 'Referral confirmed by Senior Staff ML Engineer. 2 Coding questions in 60 minutes.',
     roundsCompleted: 0,
     totalRounds: 5
   },
@@ -508,14 +530,14 @@ export const INITIAL_INTERVIEW_APPLICATIONS: InterviewApplication[] = [
     id: 'app_3',
     company: 'CRED',
     logo: '💎',
-    role: 'Software Engineer - Platform & Data',
-    packageLPA: 24.0,
+    role: 'Machine Learning Engineer - Personalization Platform',
+    packageLPA: 26.0,
     stage: 'Offer',
     appliedDate: '2025-07-28',
     nextRoundDate: undefined,
     nextRoundType: 'Letter of Intent Received',
     location: 'Bengaluru (On-site)',
-    notes: 'Offer letter received! Base: 18 LPA + 4 LPA Joining Bonus + ESOPs. Acceptance deadline Oct 15.',
+    notes: 'Offer letter received! Base: 20 LPA + 4 LPA Joining Bonus + ESOPs. Acceptance deadline Oct 15.',
     roundsCompleted: 4,
     totalRounds: 4
   },
@@ -523,12 +545,12 @@ export const INITIAL_INTERVIEW_APPLICATIONS: InterviewApplication[] = [
     id: 'app_4',
     company: 'Amazon',
     logo: '📦',
-    role: 'Software Development Engineer - SDE 1',
-    packageLPA: 32.0,
+    role: 'Applied AI Engineer - AWS Machine Learning',
+    packageLPA: 34.0,
     stage: 'Tech Round 1',
     appliedDate: '2025-08-10',
     nextRoundDate: 'Sept 26, 11:00 AM',
-    nextRoundType: 'DSA Live Coding & Leadership Principles',
+    nextRoundType: 'Algorithmic Coding & Leadership Principles',
     location: 'Bengaluru',
     notes: 'Completed OA (Debugging + 2 Coding problems + Work Simulation). Preparing LP stories.',
     roundsCompleted: 1,
@@ -538,14 +560,14 @@ export const INITIAL_INTERVIEW_APPLICATIONS: InterviewApplication[] = [
     id: 'app_5',
     company: 'Atlassian',
     logo: '🚀',
-    role: 'Graduate Software Engineer',
-    packageLPA: 35.0,
+    role: 'Graduate AI/ML Engineer',
+    packageLPA: 36.0,
     stage: 'Applied',
     appliedDate: '2025-08-28',
     nextRoundDate: 'Under Review',
     nextRoundType: 'Resume Shortlisting',
     location: 'Remote / Bengaluru',
-    notes: 'Applied via CareerAI ATS-optimized resume. Matched 91% keywords.',
+    notes: 'Applied via CareerAI ATS-optimized resume. Matched 94% keywords for AI/ML Engineer.',
     roundsCompleted: 0,
     totalRounds: 4
   },
@@ -553,14 +575,14 @@ export const INITIAL_INTERVIEW_APPLICATIONS: InterviewApplication[] = [
     id: 'app_6',
     company: 'Swiggy',
     logo: '🛵',
-    role: 'Software Development Engineer (Instamart)',
-    packageLPA: 19.5,
+    role: 'Machine Learning Engineer (Demand Prediction & Logistics)',
+    packageLPA: 21.0,
     stage: 'HR Round',
     appliedDate: '2025-08-05',
     nextRoundDate: 'Sept 22, 2:00 PM',
     nextRoundType: 'Cultural Fit & Compensation Alignment',
     location: 'Bengaluru',
-    notes: 'Technical rounds completed with strong feedback on database locking and concurrency answers.',
+    notes: 'Technical rounds completed with strong feedback on feature engineering and time-series model validation.',
     roundsCompleted: 3,
     totalRounds: 4
   }
@@ -570,50 +592,50 @@ export const MOCK_INTERVIEW_QUESTIONS: MockQuestion[] = [
   {
     id: 'mq_1',
     category: 'DSA',
-    question: 'How would you detect and handle cycle loops in a directed dependency graph representing a software build pipeline?',
+    question: 'How would you detect and handle cycle loops in a directed dependency graph representing a machine learning pipeline or build graph?',
     expectedKeyPoints: [
-      'Representing build tasks as nodes and dependencies as directed edges.',
+      'Representing ML pipeline tasks as nodes and dependencies as directed edges.',
       'Using Kahn algorithm with in-degree tracker or DFS with three colors (White, Gray, Black).',
       'Explain that a gray node encountered in DFS indicates a back-edge and hence a circular dependency.',
       'Time complexity O(V + E) and Space complexity O(V + E).'
     ],
-    sampleStrongAnswer: 'In a build pipeline like Make or Gradle, tasks form a Directed Graph. To detect cycles, I would implement Kahn\'s Algorithm: compute in-degrees for all vertices and push zero-in-degree nodes into a queue. As we process each task, decrement the in-degree of dependent tasks. If the total processed nodes are fewer than V, a circular dependency exists.'
+    sampleStrongAnswer: 'In an ML training pipeline or DAG orchestrator, tasks form a Directed Graph. To detect cycles, I implement Kahn\'s Algorithm: compute in-degrees for all vertices and push zero-in-degree nodes into a queue. As we process each task, decrement the in-degree of dependent tasks. If total processed nodes are fewer than V, a circular dependency exists.'
   },
   {
     id: 'mq_2',
     category: 'System Design',
-    question: 'Design a distributed Rate Limiter for a high-traffic payment gateway processing 50,000 requests per second.',
+    question: 'Design an end-to-end Real-Time Recommendation ML Serving Pipeline processing 25,000 queries per second with sub-50ms p99 latency.',
     expectedKeyPoints: [
-      'Choosing between Token Bucket, Leaky Bucket, and Sliding Window Log algorithms.',
-      'Using centralized Redis cluster with Lua scripts to prevent race conditions.',
-      'Handling Redis cluster latency and failover with local in-memory token buffers.',
-      'Returning HTTP 429 Too Many Requests with Retry-After header.'
+      'Two-stage architecture: Candidate Generation (Retrieval via Vector Search/ANN like HNSW) + Candidate Ranking (Cross-Encoder / GBDT).',
+      'Low-latency real-time feature store using Redis or Feast caching precomputed user/item embeddings.',
+      'Model packaging using ONNX Runtime / TensorRT with batched inference on GPUs.',
+      'Monitoring online metrics (CTR, NDCG) and detecting statistical feature drift (PSI, KS-test).'
     ],
-    sampleStrongAnswer: 'For a payment API, I would recommend the Token Bucket algorithm backed by Redis. To avoid round-trip latency and race conditions among distributed worker nodes, the token deduction is executed atomically inside a Redis Lua script. For catastrophic Redis network partition, we implement a fallback circuit breaker with local rate limits.'
+    sampleStrongAnswer: 'I would architect a two-stage funnel. First, Candidate Retrieval uses approximate nearest neighbor search (HNSW index) over vector embeddings to select the top 200 items in <10ms. Second, a lightweight ranking model (LightGBM or quantized transformer) scores the 200 items in <25ms using real-time features from a low-latency Redis feature store. Asynchronous telemetry logs inference payloads to Kafka for offline drift monitoring.'
   },
   {
     id: 'mq_3',
     category: 'Core CS (OS/DBMS/CN)',
-    question: 'What is the difference between Optimistic Concurrency Control and Pessimistic Locking in database transactions? When would you use each?',
+    question: 'What is the Bias-Variance tradeoff in Machine Learning, and how do Regularization techniques (L1 Lasso vs L2 Ridge) mitigate overfitting mathematically?',
     expectedKeyPoints: [
-      'Pessimistic locking uses SELECT FOR UPDATE, holding row locks until commit/rollback.',
-      'Optimistic locking relies on a version or timestamp column, verifying version hasn\'t changed at update time.',
-      'Pessimistic is suited for high-conflict financial transactions to avoid rollback cost.',
-      'Optimistic is best for high-throughput reads with low contention, avoiding deadlock risk.'
+      'Bias refers to error from erroneous assumptions; high bias causes underfitting.',
+      'Variance refers to sensitivity to small fluctuations in the training set; high variance causes overfitting.',
+      'L1 (Lasso) adds absolute magnitude penalty (lambda * sum(|w|)), driving weights to exact zeros (sparse feature selection).',
+      'L2 (Ridge) adds squared magnitude penalty (lambda * sum(w^2)), shrinking weights smoothly towards zero without setting them strictly to zero.'
     ],
-    sampleStrongAnswer: 'Pessimistic locking prevents concurrent access by locking rows immediately, ideal when contention is high and rollbacks are expensive. In contrast, Optimistic Concurrency Control assumes conflicts are rare; it reads data with a version number and verifies it at commit time. It scales much better for read-heavy microservices.'
+    sampleStrongAnswer: 'The Bias-Variance tradeoff balances underfitting and overfitting. High bias means the model is too simplistic to capture underlying patterns, while high variance means the model memorizes training noise. Regularization constrains model complexity by adding a penalty term to the loss function: L1 (Lasso) uses the L1-norm which produces sparsity by driving uninformative feature weights to zero, whereas L2 (Ridge) penalizes large weights proportionally, maintaining all features with smooth shrinkage.'
   },
   {
     id: 'mq_4',
     category: 'Behavioral / HR',
-    question: 'Tell me about a time you faced a severe technical disagreement with a teammate or lead. How did you resolve it?',
+    question: 'Tell me about a time you faced a technical disagreement regarding model architecture or dataset choice. How did you resolve it?',
     expectedKeyPoints: [
       'STAR format: Situation, Task, Action, Result.',
-      'Focus on objective data and benchmarks rather than subjective opinions.',
-      'Show professional respect, active listening, and collective ownership.',
-      'Demonstrate positive business or engineering outcome.'
+      'Focus on empirical offline benchmarks, cross-validation metrics, and latency constraints.',
+      'Demonstrate constructive communication, active listening, and team alignment.',
+      'Highlight tangible impact on model accuracy, latency, and business value.'
     ],
-    sampleStrongAnswer: 'During our capstone project, my teammate advocated using MongoDB while I proposed PostgreSQL. Rather than debating theoretically, I drafted a quick benchmark measuring our specific query patterns—involving relational joins and transactional consistency. The metrics demonstrated PostgreSQL reduced latency by 35% with ACID safety. We agreed as a team, documented the decision, and finished on schedule.'
+    sampleStrongAnswer: 'During our placement prediction project, a peer wanted to use an oversized multi-billion parameter LLM for tabular feature classification, whereas I advocated gradient-boosted decision trees with XGBoost. Instead of arguing theoretically, I ran a benchmark comparing cross-validation F1-scores and inference latency. XGBoost achieved 94% accuracy with 4ms latency, while the LLM took 420ms with only 91% accuracy. The data made the decision obvious, saving compute costs while improving response speed.'
   }
 ];
 

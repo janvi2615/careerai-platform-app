@@ -94,9 +94,9 @@ const ROLE_BENCHMARK_SKILLS: Record<JobRole, RoleBenchmarkSkill[]> = {
       resourceUrl: 'https://pages.cs.wisc.edu/~remzi/OSTEP/'
     }
   ],
-  'Machine Learning / AI Engineer': [
+  'AI/ML Engineer': [
     {
-      name: 'Python & Scientific Computing',
+      name: 'Python & Scientific Computing (NumPy, Pandas)',
       category: 'core',
       requiredLevel: 92,
       priority: 'High',
@@ -106,44 +106,176 @@ const ROLE_BENCHMARK_SKILLS: Record<JobRole, RoleBenchmarkSkill[]> = {
       resourceUrl: 'https://numpy.org'
     },
     {
-      name: 'PyTorch & Deep Learning Architecture',
+      name: 'Probability, Statistics & Linear Algebra for ML',
+      category: 'fundamentals',
+      requiredLevel: 88,
+      priority: 'High',
+      estimatedHours: 28,
+      resourceTitle: 'Mathematics for Machine Learning (Deisenroth et al.)',
+      resourceType: 'Documentation',
+      resourceUrl: 'https://mml-book.github.io'
+    },
+    {
+      name: 'Machine Learning Algorithms (Scikit-Learn)',
+      category: 'core',
+      requiredLevel: 90,
+      priority: 'High',
+      estimatedHours: 35,
+      resourceTitle: 'Hands-On Machine Learning with Scikit-Learn & PyTorch',
+      resourceType: 'Course',
+      resourceUrl: 'https://scikit-learn.org'
+    },
+    {
+      name: 'Deep Learning & Neural Networks (PyTorch)',
       category: 'framework',
       requiredLevel: 88,
       priority: 'High',
-      estimatedHours: 45,
-      resourceTitle: 'Deep Learning with PyTorch: A 60 Minute Blitz',
+      estimatedHours: 42,
+      resourceTitle: 'Deep Learning with PyTorch: A 60 Minute Blitz & Architectures',
       resourceType: 'Documentation',
       resourceUrl: 'https://pytorch.org'
     },
     {
-      name: 'Transformers, LLMs & Prompt Tuning',
-      category: 'core',
-      requiredLevel: 82,
+      name: 'Natural Language Processing (NLP) & Transformers',
+      category: 'framework',
+      requiredLevel: 85,
       priority: 'High',
       estimatedHours: 30,
-      resourceTitle: 'Hugging Face NLP Course',
+      resourceTitle: 'Hugging Face NLP & Transformers Specialization',
       resourceType: 'Course',
       resourceUrl: 'https://huggingface.co/course'
     },
     {
-      name: 'Vector Databases & RAG Pipelines',
-      category: 'tools',
-      requiredLevel: 80,
-      priority: 'Medium',
-      estimatedHours: 18,
+      name: 'Generative AI, LLMs & Vector DBs (RAG Pipelines)',
+      category: 'core',
+      requiredLevel: 84,
+      priority: 'High',
+      estimatedHours: 26,
       resourceTitle: 'Building Production RAG Systems with LangChain & LlamaIndex',
       resourceType: 'Video',
       resourceUrl: 'https://docs.langchain.com'
     },
     {
-      name: 'Linear Algebra & Calculus for ML',
+      name: 'Data Visualization & EDA (Matplotlib & Seaborn)',
+      category: 'tools',
+      requiredLevel: 82,
+      priority: 'Medium',
+      estimatedHours: 15,
+      resourceTitle: 'Exploratory Data Analysis & Statistical Plotting with Matplotlib',
+      resourceType: 'Documentation',
+      resourceUrl: 'https://matplotlib.org'
+    },
+    {
+      name: 'SQL & Data Wrangling for ML Pipelines',
       category: 'fundamentals',
       requiredLevel: 85,
       priority: 'High',
+      estimatedHours: 20,
+      resourceTitle: 'Advanced SQL Query Optimization & Feature Engineering',
+      resourceType: 'Practice',
+      resourceUrl: 'https://mode.com/sql-tutorial/'
+    },
+    {
+      name: 'ML Model Deployment & MLOps (FastAPI, Docker, MLflow)',
+      category: 'tools',
+      requiredLevel: 84,
+      priority: 'High',
+      estimatedHours: 24,
+      resourceTitle: 'Made With ML - MLOps Course & FastAPI Model Serving',
+      resourceType: 'Course',
+      resourceUrl: 'https://madewithml.com'
+    }
+  ],
+  'Machine Learning / AI Engineer': [
+    {
+      name: 'Python & Scientific Computing (NumPy, Pandas)',
+      category: 'core',
+      requiredLevel: 92,
+      priority: 'High',
+      estimatedHours: 25,
+      resourceTitle: 'Advanced Python, NumPy & Vectorized Computation',
+      resourceType: 'Practice',
+      resourceUrl: 'https://numpy.org'
+    },
+    {
+      name: 'Probability, Statistics & Linear Algebra for ML',
+      category: 'fundamentals',
+      requiredLevel: 88,
+      priority: 'High',
       estimatedHours: 28,
-      resourceTitle: '3Blue1Brown Essence of Linear Algebra',
+      resourceTitle: 'Mathematics for Machine Learning (Deisenroth et al.)',
+      resourceType: 'Documentation',
+      resourceUrl: 'https://mml-book.github.io'
+    },
+    {
+      name: 'Machine Learning Algorithms (Scikit-Learn)',
+      category: 'core',
+      requiredLevel: 90,
+      priority: 'High',
+      estimatedHours: 35,
+      resourceTitle: 'Hands-On Machine Learning with Scikit-Learn & PyTorch',
+      resourceType: 'Course',
+      resourceUrl: 'https://scikit-learn.org'
+    },
+    {
+      name: 'Deep Learning & Neural Networks (PyTorch)',
+      category: 'framework',
+      requiredLevel: 88,
+      priority: 'High',
+      estimatedHours: 42,
+      resourceTitle: 'Deep Learning with PyTorch: A 60 Minute Blitz & Architectures',
+      resourceType: 'Documentation',
+      resourceUrl: 'https://pytorch.org'
+    },
+    {
+      name: 'Natural Language Processing (NLP) & Transformers',
+      category: 'framework',
+      requiredLevel: 85,
+      priority: 'High',
+      estimatedHours: 30,
+      resourceTitle: 'Hugging Face NLP & Transformers Specialization',
+      resourceType: 'Course',
+      resourceUrl: 'https://huggingface.co/course'
+    },
+    {
+      name: 'Generative AI, LLMs & Vector DBs (RAG Pipelines)',
+      category: 'core',
+      requiredLevel: 84,
+      priority: 'High',
+      estimatedHours: 26,
+      resourceTitle: 'Building Production RAG Systems with LangChain & LlamaIndex',
       resourceType: 'Video',
-      resourceUrl: 'https://youtube.com'
+      resourceUrl: 'https://docs.langchain.com'
+    },
+    {
+      name: 'Data Visualization & EDA (Matplotlib & Seaborn)',
+      category: 'tools',
+      requiredLevel: 82,
+      priority: 'Medium',
+      estimatedHours: 15,
+      resourceTitle: 'Exploratory Data Analysis & Statistical Plotting with Matplotlib',
+      resourceType: 'Documentation',
+      resourceUrl: 'https://matplotlib.org'
+    },
+    {
+      name: 'SQL & Data Wrangling for ML Pipelines',
+      category: 'fundamentals',
+      requiredLevel: 85,
+      priority: 'High',
+      estimatedHours: 20,
+      resourceTitle: 'Advanced SQL Query Optimization & Feature Engineering',
+      resourceType: 'Practice',
+      resourceUrl: 'https://mode.com/sql-tutorial/'
+    },
+    {
+      name: 'ML Model Deployment & MLOps (FastAPI, Docker, MLflow)',
+      category: 'tools',
+      requiredLevel: 84,
+      priority: 'High',
+      estimatedHours: 24,
+      resourceTitle: 'Made With ML - MLOps Course & FastAPI Model Serving',
+      resourceType: 'Course',
+      resourceUrl: 'https://madewithml.com'
     }
   ],
   'Cloud & DevOps Engineer': [
@@ -267,7 +399,7 @@ const ROLE_BENCHMARK_SKILLS: Record<JobRole, RoleBenchmarkSkill[]> = {
 };
 
 export function computeSkillGaps(profile: StudentProfile): SkillGapItem[] {
-  const benchmarks = ROLE_BENCHMARK_SKILLS[profile.targetRole] || ROLE_BENCHMARK_SKILLS['Full Stack Software Engineer'];
+  const benchmarks = ROLE_BENCHMARK_SKILLS[profile.targetRole] || ROLE_BENCHMARK_SKILLS['AI/ML Engineer'];
   
   return benchmarks.map(bench => {
     // Find matching skill in profile

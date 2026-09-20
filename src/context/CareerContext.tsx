@@ -70,10 +70,10 @@ interface CareerContextType {
 
 const CareerContext = createContext<CareerContextType | null>(null);
 
-const STORAGE_KEY_PROFILE = 'careerai_student_profile_v3';
-const STORAGE_KEY_ROADMAP = 'careerai_roadmap_v2';
-const STORAGE_KEY_PROBLEMS = 'careerai_problems_v2';
-const STORAGE_KEY_APPLICATIONS = 'careerai_applications_v2';
+const STORAGE_KEY_PROFILE = 'careerai_student_profile_v5';
+const STORAGE_KEY_ROADMAP = 'careerai_roadmap_v3';
+const STORAGE_KEY_PROBLEMS = 'careerai_problems_v3';
+const STORAGE_KEY_APPLICATIONS = 'careerai_applications_v3';
 
 export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentScreen, setCurrentScreen] = useState<ActiveScreen>('dashboard');
@@ -84,12 +84,19 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Student Profile State
   const [studentProfile, setStudentProfile] = useState<StudentProfile>(() => {
     try {
-      localStorage.removeItem('careerai_student_profile_v2'); // Purge legacy demo profile
-      const saved = localStorage.getItem(STORAGE_KEY_PROFILE);
+      localStorage.removeItem('careerai_student_profile_v2');
+      localStorage.removeItem('careerai_student_profile_v3');
+      const saved = localStorage.getItem(STORAGE_KEY_PROFILE) || localStorage.getItem('careerai_student_profile_v4');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.name === 'Janhvi Rathore') {
-          return parsed;
+          return {
+            ...parsed,
+            targetRole: parsed.targetRole === 'Full Stack Software Engineer' ? 'AI/ML Engineer' : (parsed.targetRole || 'AI/ML Engineer'),
+            academicYear: '2024–2028',
+            graduationYear: 2028,
+            avatar: parsed.avatar && !parsed.avatar.includes('unsplash.com') ? parsed.avatar : '/screen.png'
+          };
         }
       }
     } catch (e) {
@@ -147,8 +154,8 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [notifications, setNotifications] = useState<NotificationItem[]>([
     {
       id: 'notif_1',
-      title: 'Razorpay Tech Round 2 Tomorrow',
-      desc: 'Scheduled for 3:30 PM. Review System Design (Redis Caching & Concurrency) in your tracker.',
+      title: 'Razorpay ML Tech Round 2 Tomorrow',
+      desc: 'Scheduled for 3:30 PM. Review ML System Design & Real-Time Inference Pipelines in your tracker.',
       time: '10m ago',
       read: false,
       type: 'urgent'
@@ -156,7 +163,7 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     {
       id: 'notif_2',
       title: 'Placement Prediction Update',
-      desc: 'Your Tier-1 placement likelihood increased to 86% based on recent problem submissions.',
+      desc: 'Your AI/ML Engineer Tier-1 placement likelihood increased to 86% based on recent model & coding submissions.',
       time: '2h ago',
       read: false,
       type: 'success'
@@ -308,6 +315,7 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const resetAllData = () => {
     localStorage.removeItem(STORAGE_KEY_PROFILE);
+    localStorage.removeItem('careerai_student_profile_v3');
     localStorage.removeItem('careerai_student_profile_v2');
     localStorage.removeItem(STORAGE_KEY_ROADMAP);
     localStorage.removeItem(STORAGE_KEY_PROBLEMS);

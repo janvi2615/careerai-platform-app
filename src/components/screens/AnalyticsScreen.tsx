@@ -26,11 +26,14 @@ export const AnalyticsScreen: React.FC = () => {
               Placement Analytics & Campus Cohort Intelligence
             </h1>
             <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 border border-indigo-500/30">
-              Campus Drive 2025-2026
+              Campus Drive 2024–2025
+            </span>
+            <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-400 border border-amber-500/30">
+              Simulated Cohort Data (Demo)
             </span>
           </div>
           <p className="text-xs md:text-sm text-slate-400 mt-1">
-            Macro campus recruitment statistics, CTC tier distributions, and comparative percentile benchmarking for your engineering cohort.
+            Macro campus recruitment statistics, CTC tier distributions, and comparative percentile benchmarking for your engineering cohort. (Simulated benchmark data until real university placement integration).
           </p>
         </div>
 

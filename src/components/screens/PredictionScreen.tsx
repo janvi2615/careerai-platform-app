@@ -34,10 +34,10 @@ export const PredictionScreen: React.FC = () => {
   };
 
   const resetToCollegeStandard = () => {
-    handleFieldChange('cgpa', 8.2);
+    handleFieldChange('cgpa', 8.5);
     handleFieldChange('collegeTier', 'Tier 1');
-    handleFieldChange('dsaRating', 1650);
-    handleFieldChange('problemsSolved', 280);
+    handleFieldChange('dsaRating', 1720);
+    handleFieldChange('problemsSolved', 315);
     handleFieldChange('internshipsCount', 1);
     handleFieldChange('projectsCount', 3);
     handleFieldChange('certificationsCount', 2);
@@ -53,12 +53,12 @@ export const PredictionScreen: React.FC = () => {
             <h1 className="text-2xl font-bold text-white tracking-tight">
               Predictive Placement ML Engine
             </h1>
-            <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-400 border border-emerald-500/30">
-              Model v2.4 Calibrated
+            <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-400 border border-amber-500/30">
+              Simulated ML Model (Demo Preview)
             </span>
           </div>
           <p className="text-xs md:text-sm text-slate-400 mt-1">
-            Simulate how academic standing, DSA proficiency, backlogs, and real-world internships impact your campus hiring probability.
+            Simulate how academic standing, DSA proficiency, backlogs, and real-world internships impact campus hiring probability. (Predictions and company data are simulated until live ML pipeline is linked).
           </p>
         </div>
 
@@ -285,7 +285,7 @@ export const PredictionScreen: React.FC = () => {
           {/* Main Likelihood Ring Card */}
           <div className="rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900 via-indigo-950/20 to-slate-900 p-6 text-center shadow-lg">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Composite Placement Likelihood
+              Composite Placement Likelihood <span className="text-[10px] text-amber-400 font-mono font-normal">(Simulated)</span>
             </span>
             
             {/* Probability Large Circle */}

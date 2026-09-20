@@ -172,8 +172,8 @@ export const Header: React.FC = () => {
             className="h-7 w-7 rounded-md object-cover border border-slate-700"
           />
           <div className="hidden lg:block text-left text-xs">
-            <p className="font-medium text-slate-200 leading-none truncate max-w-[100px]">{studentProfile.name}</p>
-            <p className="text-[10px] text-indigo-400 leading-tight mt-0.5">{studentProfile.department.split(' ')[0]}</p>
+            <p className="font-medium text-slate-200 leading-none truncate max-w-[130px]">{studentProfile.name}</p>
+            <p className="text-[10px] text-indigo-400 leading-tight mt-0.5">B.Tech CSE Core</p>
           </div>
         </button>
       </div>

@@ -14,7 +14,10 @@ export interface StudentProfile {
   email: string;
   avatar: string;
   rollNumber: string;
+  degree: string;
+  branch: string;
   department: string;
+  academicYear: string;
   graduationYear: number;
   cgpa: number;
   collegeTier: CollegeTier;

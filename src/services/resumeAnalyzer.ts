@@ -150,12 +150,12 @@ export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeR
 }
 
 export const SAMPLE_RESUME_TEXT = `
-ROHAN VERMA
-Bengaluru, India | +91-98765-43210 | rohan.verma@example.com | linkedin.com/in/rohanverma | github.com/rohanverma
+JANHVI RATHORE
+janvirathore2603@gmail.com
 
 EDUCATION
-National Institute of Technology, Surathkal
-B.Tech in Computer Science and Engineering | CGPA: 8.42 / 10.0 (2021 - 2025)
+B.Tech in Computer Science Engineering (CSE) – Core
+Academic Year: 2024–2025 | CGPA: 8.5 / 10.0
 
 TECHNICAL SKILLS
 Languages: Java, C++, TypeScript, JavaScript, Python, SQL
@@ -164,7 +164,7 @@ Backend & DB: Node.js, Express, PostgreSQL, Redis, MongoDB, RESTful APIs
 Tools & Cloud: Git, Docker, AWS (S3, EC2), Postman, Jest, Linux, CI/CD Actions
 
 WORK EXPERIENCE
-Zephyr Tech Labs — Software Development Intern (May 2024 – July 2024)
+Software Development Intern (May 2024 – July 2024)
 • Architected scalable microservice in Node.js and TypeScript handling automated candidate assessment evaluations.
 • Integrated Redis caching layer to store session tokens and leaderboard queries, reducing p95 database response latency by 44%.
 • Authored comprehensive unit and integration tests with Jest, elevating backend test coverage from 58% to 86%.
@@ -176,12 +176,11 @@ CareerAI – Smart Career Intelligence & Placement Predictor (React, TypeScript,
 • Built responsive ATS resume analyzer evaluating action verb density, quantification metrics, and missing technical stack requirements.
 • Implemented client-side state architecture with real-time recalculation supporting zero-latency filter operations across 500+ coding challenges.
 
-HyperScale Distributed KV Store (C++, POSIX Sockets, Multithreading)
+Distributed Key-Value Store (C++, POSIX Sockets, Multithreading)
 • Engineered a distributed in-memory key-value cache engine from scratch leveraging custom Raft consensus mechanism.
 • Benchmarked performance with Apache Bench, successfully processing 24,000 concurrent read/write transactions per second.
 
 ACHIEVEMENTS & CODING
-• LeetCode: Knight Badge (Rating 1890, Solved 380+ problems across DP, Graphs, and Advanced Data Structures).
-• Codeforces: Specialist (Peak Rating 1485).
-• Finalist at National Smart India Hackathon (Top 10 out of 1,200+ collegiate submissions).
+• Solved 300+ problems across DP, Graphs, and Advanced Data Structures on algorithmic platforms.
+• Finalist at National Smart India Hackathon (Top collegiate submission).
 `;

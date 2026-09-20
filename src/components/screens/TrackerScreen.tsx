@@ -118,7 +118,7 @@ export const TrackerScreen: React.FC = () => {
             Placement Pipeline & Coding Tracker
           </h1>
           <p className="text-xs md:text-sm text-slate-400 mt-1">
-            Manage your company application Kanban, round deadlines, and high-frequency campus algorithmic practice.
+            Manage your company application Kanban, round deadlines, and high-frequency campus algorithmic practice. (Sample company pipeline data is provided for demo workflow).
           </p>
         </div>
 

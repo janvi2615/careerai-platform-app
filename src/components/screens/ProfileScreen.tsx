@@ -128,41 +128,54 @@ export const ProfileScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-slate-300 font-medium block mb-1">University Email Address</label>
+              <label className="text-slate-300 font-medium block mb-1">Degree</label>
+              <input
+                type="text"
+                value={formData.degree || 'B.Tech'}
+                onChange={(e) => setFormData({ ...formData, degree: e.target.value })}
+                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="text-slate-300 font-medium block mb-1">Branch / Specialization</label>
+              <input
+                type="text"
+                value={formData.branch || formData.department}
+                onChange={(e) => setFormData({ ...formData, branch: e.target.value, department: e.target.value })}
+                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="text-slate-300 font-medium block mb-1">Academic Year</label>
+              <input
+                type="text"
+                value={formData.academicYear || '2024–2025'}
+                onChange={(e) => setFormData({ ...formData, academicYear: e.target.value })}
+                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="text-slate-300 font-medium block mb-1">Academic CGPA (out of 10)</label>
+              <input
+                type="number"
+                step="0.05"
+                min="5.0"
+                max="10.0"
+                value={formData.cgpa}
+                onChange={(e) => setFormData({ ...formData, cgpa: parseFloat(e.target.value) || 8.5 })}
+                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="text-slate-300 font-medium block mb-1">Email Address</label>
               <input
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="text-slate-300 font-medium block mb-1">University Roll / Registration No</label>
-              <input
-                type="text"
-                value={formData.rollNumber}
-                onChange={(e) => setFormData({ ...formData, rollNumber: e.target.value })}
-                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="text-slate-300 font-medium block mb-1">Department / Branch</label>
-              <input
-                type="text"
-                value={formData.department}
-                onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="text-slate-300 font-medium block mb-1">Graduation Year</label>
-              <input
-                type="number"
-                value={formData.graduationYear}
-                onChange={(e) => setFormData({ ...formData, graduationYear: parseInt(e.target.value) || 2025 })}
                 className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
               />
             </div>

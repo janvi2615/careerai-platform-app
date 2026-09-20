@@ -45,11 +45,14 @@ export const CareerRecommendationsScreen: React.FC = () => {
                 Career Intelligence & Role Match Matrix
               </h1>
               <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 border border-indigo-500/30">
-                Market Trends 2025-2026
+                Market Trends 2024–2025
+              </span>
+              <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-400 border border-amber-500/30">
+                Simulated Market Data (Demo)
               </span>
             </div>
             <p className="text-xs md:text-sm text-slate-400 mt-1">
-              Data-backed tech career pathways ranked by your current skill profile, campus recruitment compensation, and market hiring velocity.
+              Tech career pathways ranked by current skill profile, campus recruitment compensation, and market hiring velocity. (Role match percentages and salary benchmarks are simulated for demo evaluation).
             </p>
           </div>
 

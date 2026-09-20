@@ -70,7 +70,7 @@ interface CareerContextType {
 
 const CareerContext = createContext<CareerContextType | null>(null);
 
-const STORAGE_KEY_PROFILE = 'careerai_student_profile_v2';
+const STORAGE_KEY_PROFILE = 'careerai_student_profile_v3';
 const STORAGE_KEY_ROADMAP = 'careerai_roadmap_v2';
 const STORAGE_KEY_PROBLEMS = 'careerai_problems_v2';
 const STORAGE_KEY_APPLICATIONS = 'careerai_applications_v2';
@@ -84,8 +84,14 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Student Profile State
   const [studentProfile, setStudentProfile] = useState<StudentProfile>(() => {
     try {
+      localStorage.removeItem('careerai_student_profile_v2'); // Purge legacy demo profile
       const saved = localStorage.getItem(STORAGE_KEY_PROFILE);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.name === 'Janhvi Rathore') {
+          return parsed;
+        }
+      }
     } catch (e) {
       console.error(e);
     }
@@ -302,6 +308,7 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const resetAllData = () => {
     localStorage.removeItem(STORAGE_KEY_PROFILE);
+    localStorage.removeItem('careerai_student_profile_v2');
     localStorage.removeItem(STORAGE_KEY_ROADMAP);
     localStorage.removeItem(STORAGE_KEY_PROBLEMS);
     localStorage.removeItem(STORAGE_KEY_APPLICATIONS);

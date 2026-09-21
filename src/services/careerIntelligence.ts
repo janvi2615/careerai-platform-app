@@ -399,11 +399,13 @@ const ROLE_BENCHMARK_SKILLS: Record<JobRole, RoleBenchmarkSkill[]> = {
 };
 
 export function computeSkillGaps(profile: StudentProfile): SkillGapItem[] {
-  const benchmarks = ROLE_BENCHMARK_SKILLS[profile.targetRole] || ROLE_BENCHMARK_SKILLS['AI/ML Engineer'];
+  const targetRole = profile?.targetRole || 'AI/ML Engineer';
+  const benchmarks = ROLE_BENCHMARK_SKILLS[targetRole] || ROLE_BENCHMARK_SKILLS['AI/ML Engineer'];
+  const profileSkills = Array.isArray(profile?.skills) ? profile.skills : [];
   
   return benchmarks.map(bench => {
     // Find matching skill in profile
-    const existing = profile.skills.find(
+    const existing = profileSkills.find(
       s => s.name.toLowerCase().includes(bench.name.toLowerCase()) || 
            bench.name.toLowerCase().includes(s.name.toLowerCase())
     );

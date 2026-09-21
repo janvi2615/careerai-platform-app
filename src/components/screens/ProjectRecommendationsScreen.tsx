@@ -18,8 +18,14 @@ export const ProjectRecommendationsScreen: React.FC = () => {
   const { recommendedProjects } = useCareer();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const handleCopyPrompt = (prompt: string, id: string) => {
-    navigator.clipboard.writeText(prompt);
+  const handleCopyPrompt = async (prompt: string, id: string) => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(prompt);
+      }
+    } catch {
+      // Ignore clipboard permission or iframe focus errors
+    }
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };

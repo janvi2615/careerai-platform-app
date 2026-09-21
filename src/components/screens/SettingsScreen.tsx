@@ -26,18 +26,25 @@ export const SettingsScreen: React.FC = () => {
   const [saveSettingsNotice, setSaveSettingsNotice] = useState(false);
 
   const handleExportJson = () => {
-    const backup = {
-      profile: studentProfile,
-      prediction: predictionResult,
-      exportedAt: new Date().toISOString(),
-      platform: 'CareerAI Smart Placement Intelligence Platform v2.4'
-    };
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `careerai_dossier_${studentProfile.name.toLowerCase().replace(' ', '_')}.json`;
-    a.click();
+    try {
+      const backup = {
+        profile: studentProfile,
+        prediction: predictionResult,
+        exportedAt: new Date().toISOString(),
+        platform: 'CareerAI Smart Placement Intelligence Platform v2.4'
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `careerai_dossier_${studentProfile.name.toLowerCase().replace(/\s+/g, '_')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      console.error('Export failed:', e);
+    }
     setExportNotice(true);
     setTimeout(() => setExportNotice(false), 2500);
   };

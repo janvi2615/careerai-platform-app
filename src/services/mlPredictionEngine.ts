@@ -5,17 +5,16 @@ import { StudentProfile, PredictionResult, PredictionFactor } from '../types';
  * Implements a weighted logistic regression + gradient-boosted decision boundary
  * calibrated on historical campus hiring datasets across Tier-1, Tier-2 & Tier-3 engineering colleges.
  */
-export function calculatePlacementPrediction(profile: StudentProfile): PredictionResult {
-  const {
-    cgpa,
-    collegeTier,
-    dsaRating,
-    problemsSolved,
-    projectsCount,
-    internshipsCount,
-    certificationsCount,
-    hasActiveBacklogs
-  } = profile;
+export function calculatePlacementPrediction(profile?: Partial<StudentProfile>): PredictionResult {
+  const p = profile || {};
+  const cgpa = typeof p.cgpa === 'number' && !isNaN(p.cgpa) ? p.cgpa : 8.5;
+  const collegeTier = p.collegeTier || 'Tier 1';
+  const dsaRating = typeof p.dsaRating === 'number' && !isNaN(p.dsaRating) ? p.dsaRating : 1720;
+  const problemsSolved = typeof p.problemsSolved === 'number' && !isNaN(p.problemsSolved) ? p.problemsSolved : 315;
+  const projectsCount = typeof p.projectsCount === 'number' && !isNaN(p.projectsCount) ? p.projectsCount : 3;
+  const internshipsCount = typeof p.internshipsCount === 'number' && !isNaN(p.internshipsCount) ? p.internshipsCount : 1;
+  const certificationsCount = typeof p.certificationsCount === 'number' && !isNaN(p.certificationsCount) ? p.certificationsCount : 2;
+  const hasActiveBacklogs = Boolean(p.hasActiveBacklogs);
 
   // 1. Calculate Base Feature Scores (Normalized 0 to 1)
   const cgpaScore = Math.min(Math.max((cgpa - 5.0) / 5.0, 0), 1); // 5.0 to 10.0 scale

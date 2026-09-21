@@ -36,8 +36,14 @@ export const ResumeAnalyzerScreen: React.FC = () => {
     analyzeResume(SAMPLE_RESUME_TEXT);
   };
 
-  const handleCopyRewrite = (text: string, idx: number) => {
-    navigator.clipboard.writeText(text);
+  const handleCopyRewrite = async (text: string, idx: number) => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      }
+    } catch {
+      // Ignore clipboard permission or iframe focus errors
+    }
     setCopiedIndex(idx);
     setTimeout(() => setCopiedIndex(null), 2000);
   };

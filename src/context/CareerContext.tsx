@@ -75,6 +75,38 @@ const STORAGE_KEY_ROADMAP = 'careerai_roadmap_v3';
 const STORAGE_KEY_PROBLEMS = 'careerai_problems_v3';
 const STORAGE_KEY_APPLICATIONS = 'careerai_applications_v3';
 
+// Safe storage wrapper that guards against SSR, restricted iframes, or quota errors
+const safeStorage = {
+  getItem: (key: string): string | null => {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        return window.localStorage.getItem(key);
+      }
+    } catch {
+      // ignore
+    }
+    return null;
+  },
+  setItem: (key: string, value: string): void => {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(key, value);
+      }
+    } catch {
+      // ignore
+    }
+  },
+  removeItem: (key: string): void => {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.removeItem(key);
+      }
+    } catch {
+      // ignore
+    }
+  }
+};
+
 export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentScreen, setCurrentScreen] = useState<ActiveScreen>('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
@@ -84,23 +116,31 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Student Profile State
   const [studentProfile, setStudentProfile] = useState<StudentProfile>(() => {
     try {
-      localStorage.removeItem('careerai_student_profile_v2');
-      localStorage.removeItem('careerai_student_profile_v3');
-      const saved = localStorage.getItem(STORAGE_KEY_PROFILE) || localStorage.getItem('careerai_student_profile_v4');
+      safeStorage.removeItem('careerai_student_profile_v2');
+      safeStorage.removeItem('careerai_student_profile_v3');
+      const saved = safeStorage.getItem(STORAGE_KEY_PROFILE) || safeStorage.getItem('careerai_student_profile_v4');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && parsed.name === 'Janhvi Rathore') {
+        if (parsed && typeof parsed === 'object') {
           return {
+            ...INITIAL_STUDENT_PROFILE,
             ...parsed,
-            targetRole: parsed.targetRole === 'Full Stack Software Engineer' ? 'AI/ML Engineer' : (parsed.targetRole || 'AI/ML Engineer'),
+            name: 'Janhvi Rathore',
+            degree: 'B.Tech',
+            branch: 'Computer Science Engineering (CSE) – Core',
+            department: 'Computer Science Engineering (CSE) – Core',
             academicYear: '2024–2028',
             graduationYear: 2028,
-            avatar: parsed.avatar && !parsed.avatar.includes('unsplash.com') ? parsed.avatar : '/screen.png'
+            cgpa: 8.5,
+            targetRole: 'AI/ML Engineer',
+            avatar: (parsed.avatar && typeof parsed.avatar === 'string' && !parsed.avatar.includes('unsplash.com')) ? parsed.avatar : '/screen.png',
+            skills: (Array.isArray(parsed.skills) && parsed.skills.length > 0) ? parsed.skills : INITIAL_STUDENT_PROFILE.skills,
+            targetCompanies: (Array.isArray(parsed.targetCompanies) && parsed.targetCompanies.length > 0) ? parsed.targetCompanies : INITIAL_STUDENT_PROFILE.targetCompanies
           };
         }
       }
     } catch (e) {
-      console.error(e);
+      console.error('Error reading profile from storage:', e);
     }
     return INITIAL_STUDENT_PROFILE;
   });
@@ -108,8 +148,11 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Roadmap State
   const [roadmapPhases, setRoadmapPhases] = useState<RoadmapPhase[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY_ROADMAP);
-      if (saved) return JSON.parse(saved);
+      const saved = safeStorage.getItem(STORAGE_KEY_ROADMAP);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
     } catch (e) {
       console.error(e);
     }
@@ -119,8 +162,11 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Coding Problems State
   const [codingProblems, setCodingProblems] = useState<CodingProblem[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY_PROBLEMS);
-      if (saved) return JSON.parse(saved);
+      const saved = safeStorage.getItem(STORAGE_KEY_PROBLEMS);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
     } catch (e) {
       console.error(e);
     }
@@ -130,8 +176,11 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Interview Applications State
   const [interviewApplications, setInterviewApplications] = useState<InterviewApplication[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY_APPLICATIONS);
-      if (saved) return JSON.parse(saved);
+      const saved = safeStorage.getItem(STORAGE_KEY_APPLICATIONS);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
     } catch (e) {
       console.error(e);
     }
@@ -180,38 +229,22 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   // Persist Profile
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(studentProfile));
-    } catch (e) {
-      console.error(e);
-    }
+    safeStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(studentProfile));
   }, [studentProfile]);
 
   // Persist Roadmap
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_ROADMAP, JSON.stringify(roadmapPhases));
-    } catch (e) {
-      console.error(e);
-    }
+    safeStorage.setItem(STORAGE_KEY_ROADMAP, JSON.stringify(roadmapPhases));
   }, [roadmapPhases]);
 
   // Persist Problems
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_PROBLEMS, JSON.stringify(codingProblems));
-    } catch (e) {
-      console.error(e);
-    }
+    safeStorage.setItem(STORAGE_KEY_PROBLEMS, JSON.stringify(codingProblems));
   }, [codingProblems]);
 
   // Persist Applications
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_APPLICATIONS, JSON.stringify(interviewApplications));
-    } catch (e) {
-      console.error(e);
-    }
+    safeStorage.setItem(STORAGE_KEY_APPLICATIONS, JSON.stringify(interviewApplications));
   }, [interviewApplications]);
 
   // Reactive ML Prediction Result
@@ -314,12 +347,13 @@ export const CareerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
   const resetAllData = () => {
-    localStorage.removeItem(STORAGE_KEY_PROFILE);
-    localStorage.removeItem('careerai_student_profile_v3');
-    localStorage.removeItem('careerai_student_profile_v2');
-    localStorage.removeItem(STORAGE_KEY_ROADMAP);
-    localStorage.removeItem(STORAGE_KEY_PROBLEMS);
-    localStorage.removeItem(STORAGE_KEY_APPLICATIONS);
+    safeStorage.removeItem(STORAGE_KEY_PROFILE);
+    safeStorage.removeItem('careerai_student_profile_v4');
+    safeStorage.removeItem('careerai_student_profile_v3');
+    safeStorage.removeItem('careerai_student_profile_v2');
+    safeStorage.removeItem(STORAGE_KEY_ROADMAP);
+    safeStorage.removeItem(STORAGE_KEY_PROBLEMS);
+    safeStorage.removeItem(STORAGE_KEY_APPLICATIONS);
     setStudentProfile(INITIAL_STUDENT_PROFILE);
     setRoadmapPhases(INITIAL_ROADMAP_PHASES);
     setCodingProblems(INITIAL_CODING_PROBLEMS);

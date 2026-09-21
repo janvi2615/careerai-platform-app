@@ -3,6 +3,7 @@ import { CareerProvider, useCareer } from './context/CareerContext';
 import { Header } from './components/common/Header';
 import { Sidebar } from './components/common/Sidebar';
 import { QuickMockModal } from './components/common/QuickMockModal';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 // Screens
 import { DashboardScreen } from './components/screens/DashboardScreen';
@@ -150,8 +151,10 @@ const MainLayout: React.FC = () => {
 
 export default function App() {
   return (
-    <CareerProvider>
-      <MainLayout />
-    </CareerProvider>
+    <ErrorBoundary>
+      <CareerProvider>
+        <MainLayout />
+      </CareerProvider>
+    </ErrorBoundary>
   );
 }

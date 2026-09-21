@@ -40,11 +40,12 @@ const ACTION_VERBS = [
 ];
 
 export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeReport {
-  const text = rawText.trim();
+  const text = (rawText || '').trim();
   const lowerText = text.toLowerCase();
 
   // 1. Keyword analysis
-  const targetKeywords = ROLE_KEYWORDS[targetRole] || ROLE_KEYWORDS['AI/ML Engineer'];
+  const role = targetRole || 'AI/ML Engineer';
+  const targetKeywords = ROLE_KEYWORDS[role] || ROLE_KEYWORDS['AI/ML Engineer'];
   const matchedKeywords: string[] = [];
   const missingKeywords: string[] = [];
 

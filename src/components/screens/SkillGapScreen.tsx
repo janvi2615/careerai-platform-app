@@ -14,10 +14,13 @@ import {
 } from 'lucide-react';
 import { useCareer } from '../../context/CareerContext';
 import { computeSkillGaps } from '../../services/careerIntelligence';
+import { SkillRadarChart } from '../charts/SkillRadarChart';
+import { SkillGapBarChart } from '../charts/SkillGapBarChart';
 
 export const SkillGapScreen: React.FC = () => {
   const { studentProfile, setCurrentScreen, toggleRoadmapTask, roadmapPhases } = useCareer();
   const [filterPriority, setFilterPriority] = useState<'All' | 'High' | 'Medium' | 'Low'>('All');
+  const [chartMode, setChartMode] = useState<'both' | 'radar' | 'bars'>('both');
   const [addedSkills, setAddedSkills] = useState<Record<string, boolean>>({});
 
   const skillGaps = computeSkillGaps(studentProfile);
@@ -91,6 +94,81 @@ export const SkillGapScreen: React.FC = () => {
           <p className="text-[11px] text-slate-500 mt-1">
             Bridging this +{skillGaps.find(g => g.gap > 0)?.gap || 20}% gap unlocks +14% Tier-1 placement probability
           </p>
+        </div>
+      </div>
+
+      {/* Visual Benchmark Charts Section */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-3">
+          <div>
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <Target className="h-4 w-4 text-indigo-400" />
+              <span>Interactive Skill Benchmarking Visualizations</span>
+            </h2>
+            <p className="text-xs text-slate-400 mt-0.5">
+              Multi-dimensional competency assessment against Tier-1 <strong className="text-indigo-300">{studentProfile.targetRole}</strong> hiring bars
+            </p>
+          </div>
+
+          <div className="flex items-center bg-slate-800/80 p-0.5 rounded-lg border border-slate-700/60 text-xs shrink-0 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setChartMode('both')}
+              className={`px-2.5 py-1 font-semibold rounded transition-all ${
+                chartMode === 'both' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Side-by-Side
+            </button>
+            <button
+              type="button"
+              onClick={() => setChartMode('radar')}
+              className={`px-2.5 py-1 font-semibold rounded transition-all ${
+                chartMode === 'radar' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Radar Spider
+            </button>
+            <button
+              type="button"
+              onClick={() => setChartMode('bars')}
+              className={`px-2.5 py-1 font-semibold rounded transition-all ${
+                chartMode === 'bars' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Deficit Bars
+            </button>
+          </div>
+        </div>
+
+        <div className={`grid gap-6 ${chartMode === 'both' ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'}`}>
+          {/* Radar Chart Card */}
+          {(chartMode === 'radar' || chartMode === 'both') && (
+            <div className="rounded-xl border border-slate-800/80 bg-slate-800/30 p-4 flex flex-col justify-between">
+              <div className="mb-2">
+                <span className="text-xs font-bold text-slate-200 block">Candidate vs Role Competency Radar</span>
+                <span className="text-[11px] text-slate-400">Comparing your validated mastery with industry standard</span>
+              </div>
+              <SkillRadarChart studentProfile={studentProfile} limit={7} />
+              <span className="text-[10px] text-center text-slate-500 mt-2 block">
+                Inner shaded area: Your proficiency | Dashed outline: Tier-1 Cutoff
+              </span>
+            </div>
+          )}
+
+          {/* Horizontal Deficit Bar Chart Card */}
+          {(chartMode === 'bars' || chartMode === 'both') && (
+            <div className="rounded-xl border border-slate-800/80 bg-slate-800/30 p-4 flex flex-col justify-between">
+              <div className="mb-2">
+                <span className="text-xs font-bold text-slate-200 block">Current Level vs Required Cutoff (Top Gaps)</span>
+                <span className="text-[11px] text-slate-400">Horizontal breakdown of current readiness and targeted goal</span>
+              </div>
+              <SkillGapBarChart skillGaps={skillGaps} limit={6} />
+              <span className="text-[10px] text-center text-slate-500 mt-2 block">
+                Indigo: Current verified score | Emerald: Minimum hiring benchmark
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

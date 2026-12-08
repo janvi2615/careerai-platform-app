@@ -18,6 +18,8 @@ from app.core.config import settings
 from app.api.routes.health import router as health_router
 from app.api.routes.profile import router as profile_router
 from app.api.routes.users import router as users_router
+from app.api.routes.auth import router as auth_router
+from app.api.routes.admin import router as admin_router
 
 # Configure logger
 logging.basicConfig(
@@ -70,12 +72,23 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
                 "message": exc.detail,
             },
         },
+        headers=exc.headers,
     )
 
+
+from fastapi.encoders import jsonable_encoder
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     """Formats validation errors into actionable JSON feedback."""
+    # Convert error dicts safely avoiding non-serializable objects in ctx
+    safe_details = []
+    for err in exc.errors():
+        safe_err = {k: v for k, v in err.items() if k != "ctx"}
+        if "ctx" in err and isinstance(err["ctx"], dict):
+            safe_err["ctx"] = {ck: str(cv) for ck, cv in err["ctx"].items()}
+        safe_details.append(safe_err)
+
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
         content={
@@ -83,7 +96,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
             "error": {
                 "code": 422,
                 "message": "Validation error in request parameters or body.",
-                "details": exc.errors(),
+                "details": safe_details,
             },
         },
     )
@@ -128,6 +141,12 @@ app.include_router(profile_router, prefix=settings.API_V1_STR)
 
 # Mount user management routes under /api/users
 app.include_router(users_router, prefix=settings.API_V1_STR)
+
+# Mount authentication routes under /api/auth
+app.include_router(auth_router, prefix=settings.API_V1_STR)
+
+# Mount administrator routes under /api/admin
+app.include_router(admin_router, prefix=settings.API_V1_STR)
 
 
 @app.on_event("startup")

@@ -240,7 +240,7 @@ export const SettingsScreen: React.FC = () => {
             <div className="rounded-xl border border-rose-500/40 bg-rose-950/30 p-4 text-xs space-y-2 text-rose-200 animate-in fade-in">
               <p className="font-bold">Are you sure you want to reset all data?</p>
               <p className="text-[11px] text-slate-300">
-                This will clear local storage and reset Janhvi Rathore's profile, roadmap tasks, and interview applications to default values.
+                This will reset your saved profile data, roadmap progress, resume text, and tracked interview applications for this account.
               </p>
               <div className="flex items-center gap-2 pt-1">
                 <button

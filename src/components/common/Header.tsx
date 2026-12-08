@@ -10,11 +10,18 @@ import {
   Layers, 
   X,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Menu,
+  LogOut,
+  ShieldCheck
 } from 'lucide-react';
 import { useCareer } from '../../context/CareerContext';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  onToggleMobileMenu?: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
   const { 
     currentScreen, 
     setCurrentScreen, 
@@ -27,7 +34,10 @@ export const Header: React.FC = () => {
     setSearchQuery,
     setIsMockModalOpen,
     setActiveMockQuestion,
-    mockQuestions
+    mockQuestions,
+    logout,
+    authUser,
+    isDemoMode
   } = useCareer();
 
   const [isNotifOpen, setIsNotifOpen] = useState(false);
@@ -40,9 +50,21 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header id="app-header" className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 md:px-6 backdrop-blur-md">
-      {/* Left: Mobile Brand & Search */}
-      <div className="flex items-center gap-3 md:gap-4 flex-1 max-w-xl">
+    <header id="app-header" className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-800 bg-slate-900/90 px-3 sm:px-4 md:px-6 backdrop-blur-md shrink-0">
+      {/* Left: Mobile Menu & Brand & Search */}
+      <div className="flex items-center gap-2 sm:gap-3 md:gap-4 flex-1 min-w-0 max-w-xl">
+        {onToggleMobileMenu && (
+          <button
+            onClick={onToggleMobileMenu}
+            className="md:hidden p-1.5 rounded-lg border border-slate-800 bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors shrink-0"
+            aria-label="Open Navigation"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        )}
+        <div className="flex items-center gap-1.5 sm:hidden shrink-0">
+          <span className="font-extrabold text-white text-sm tracking-tight">CareerAI</span>
+        </div>
         <div className="relative w-full max-w-md hidden sm:block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
@@ -66,15 +88,15 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Right: Intelligence Readiness Badge + Actions + Profile */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         {/* ML Placement Readiness Pill */}
         <button
           id="header-readiness-chip"
           onClick={() => setCurrentScreen('prediction')}
-          className="group flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-950/40 px-3 py-1 text-xs transition-all hover:border-indigo-500/60 hover:bg-indigo-900/40"
+          className="group flex items-center gap-1.5 sm:gap-2 rounded-full border border-indigo-500/30 bg-indigo-950/40 px-2.5 sm:px-3 py-1 text-xs transition-all hover:border-indigo-500/60 hover:bg-indigo-900/40 shrink-0"
           title="Click to view full ML Placement Prediction breakdown"
         >
-          <span className="relative flex h-2 w-2">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
@@ -87,12 +109,29 @@ export const Header: React.FC = () => {
         <button
           id="header-quick-mock-btn"
           onClick={handleStartQuickMock}
-          className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/20 transition-all hover:from-indigo-500 hover:to-violet-500 active:scale-95"
+          className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/20 transition-all hover:from-indigo-500 hover:to-violet-500 active:scale-95 shrink-0"
         >
-          <Bot className="h-3.5 w-3.5" />
+          <Bot className="h-3.5 w-3.5 shrink-0" />
           <span className="hidden sm:inline">Mock AI Interview</span>
           <span className="sm:hidden">Mock</span>
         </button>
+
+        {/* Platform Admin Console Quick Switcher */}
+        {authUser?.role === 'admin' && (
+          <button
+            id="header-admin-btn"
+            onClick={() => setCurrentScreen('admin')}
+            className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all border shrink-0 ${
+              currentScreen === 'admin'
+                ? 'bg-rose-600 text-white border-rose-500 shadow-sm shadow-rose-900/40'
+                : 'bg-rose-950/40 text-rose-300 border-rose-500/30 hover:bg-rose-900/50'
+            }`}
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Admin Console</span>
+            <span className="sm:hidden">Admin</span>
+          </button>
+        )}
 
         {/* Notification Bell with Dropdown */}
         <div className="relative">
@@ -161,30 +200,46 @@ export const Header: React.FC = () => {
         </div>
 
         {/* User Mini Profile Trigger */}
+        {(() => {
+          const fallbackAvatar = isDemoMode
+            ? '/assets/aistudio/imgpro_4dd94fa7.png'
+            : `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(studentProfile.name || 'Student')}&backgroundColor=4f46e5`;
+
+          return (
+            <button
+              id="header-profile-badge"
+              onClick={() => setCurrentScreen('profile')}
+              className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-800/50 p-1 pr-2 transition-colors hover:border-slate-700 hover:bg-slate-800"
+            >
+              <img
+                src={studentProfile.avatar || fallbackAvatar}
+                alt={studentProfile.name}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  target.onerror = null;
+                  target.src = fallbackAvatar;
+                }}
+                className="h-8 w-8 rounded-lg object-cover border border-indigo-500/40 shrink-0"
+              />
+              <div className="hidden lg:block text-left text-xs">
+                <p className="font-medium text-slate-200 leading-none truncate max-w-[130px]">{studentProfile.name}</p>
+                <p className="text-[10px] text-indigo-400 leading-tight mt-0.5">
+                  {studentProfile.degree || 'B.Tech'} • {studentProfile.academicYear || '2024–2028'}
+                </p>
+              </div>
+            </button>
+          );
+        })()}
+
+        {/* Sign Out Button */}
         <button
-          id="header-profile-badge"
-          onClick={() => setCurrentScreen('profile')}
-          className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-800/50 p-1 pr-2 transition-colors hover:border-slate-700 hover:bg-slate-800"
+          id="header-logout-btn"
+          onClick={logout}
+          className="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-800/80 px-2.5 py-1.5 text-xs text-slate-300 hover:text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition-colors shrink-0"
+          title="Sign Out of CareerAI"
         >
-          <img
-            src={studentProfile.avatar}
-            alt={studentProfile.name}
-            onError={(e) => {
-              const target = e.currentTarget;
-              if (!target.dataset.fallback) {
-                target.dataset.fallback = 'true';
-                target.src = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
-              }
-            }}
-            className="h-7 w-7 rounded-md object-cover border border-slate-700"
-            referrerPolicy="no-referrer"
-          />
-          <div className="hidden lg:block text-left text-xs">
-            <p className="font-medium text-slate-200 leading-none truncate max-w-[130px]">{studentProfile.name}</p>
-            <p className="text-[10px] text-indigo-400 leading-tight mt-0.5">
-              B.Tech CSE • {studentProfile.academicYear || '2024–2028'}
-            </p>
-          </div>
+          <LogOut className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden xl:inline">Sign Out</span>
         </button>
       </div>
     </header>

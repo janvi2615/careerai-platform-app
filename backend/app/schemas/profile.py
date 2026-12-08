@@ -200,6 +200,10 @@ class UserResponse(BaseModel):
     """Schema for user response (never exposes password_hash)."""
     id: int = Field(..., example=1)
     email: str = Field(..., example="janvirathore2603@gmail.com")
+    is_verified: bool = Field(default=False, example=True)
+    role: str = Field(default="student", example="student")
+    is_active: bool = Field(default=True, example=True)
+    verified_at: Optional[datetime] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 

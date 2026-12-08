@@ -13,7 +13,8 @@ import {
   Check
 } from 'lucide-react';
 import { useCareer } from '../../context/CareerContext';
-import { ROLE_INTELLIGENCE_CATALOG, RoleIntelligenceInfo } from '../../data/initialData';
+import { ROLE_INTELLIGENCE_CATALOG } from '../../data/initialData';
+import { computeDynamicRoleMatch } from '../../services/careerIntelligence';
 import { JobRole } from '../../types';
 
 export const CareerRecommendationsScreen: React.FC = () => {
@@ -21,12 +22,20 @@ export const CareerRecommendationsScreen: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [roleSearch, setRoleSearch] = useState<string>('');
 
-  const categories = ['All', 'Software Engineering', 'Artificial Intelligence', 'Infrastructure & Cloud', 'Big Data & Analytics', 'Security & Compliance'];
+  const categories = ['All', 'Software Engineering', 'Artificial Intelligence', 'Data & Business Analytics', 'Infrastructure & Cloud', 'Security & Compliance'];
 
-  const filteredRoles = ROLE_INTELLIGENCE_CATALOG.filter(item => {
-    const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
-    const matchesSearch = item.role.toLowerCase().includes(roleSearch.toLowerCase()) || 
-                          item.primaryStack.some(s => s.toLowerCase().includes(roleSearch.toLowerCase()));
+  const rankedRoles = ROLE_INTELLIGENCE_CATALOG.map(item => ({
+    ...item,
+    dynamicMatchScore: computeDynamicRoleMatch(studentProfile, item.role),
+  })).sort((a, b) => b.dynamicMatchScore - a.dynamicMatchScore);
+
+  const filteredRoles = rankedRoles.filter(item => {
+    const matchesCategory =
+      selectedCategory === 'All' ||
+      item.category.toLowerCase().includes(selectedCategory.toLowerCase().split(' ')[0]);
+    const matchesSearch =
+      item.role.toLowerCase().includes(roleSearch.toLowerCase()) ||
+      item.primaryStack.some(s => s.toLowerCase().includes(roleSearch.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
 
@@ -40,24 +49,21 @@ export const CareerRecommendationsScreen: React.FC = () => {
       <div className="border-b border-slate-800 pb-5">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-2xl font-bold text-white tracking-tight">
                 Career Intelligence & Role Match Matrix
               </h1>
               <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 border border-indigo-500/30">
-                Market Trends (Cohort 2024–2028)
-              </span>
-              <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-400 border border-amber-500/30">
-                Simulated Market Data (Demo)
+                Matched to Your Skills
               </span>
             </div>
             <p className="text-xs md:text-sm text-slate-400 mt-1">
-              Tech career pathways ranked by current skill profile, campus recruitment compensation, and market hiring velocity. (Role match percentages and salary benchmarks are simulated for demo evaluation).
+              Tech career pathways ranked dynamically by comparing your entered technical skills, DSA progress, and CGPA against role hiring benchmarks.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-400">Current Dream Role:</span>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs text-slate-400">Current Target Role:</span>
             <span className="rounded-lg bg-indigo-600 px-3 py-1 text-xs font-bold text-white shadow-sm">
               {studentProfile.targetRole}
             </span>
@@ -71,7 +77,7 @@ export const CareerRecommendationsScreen: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-indigo-600 text-white font-semibold'
                     : 'border border-slate-800 bg-slate-800/60 text-slate-400 hover:text-slate-200'
@@ -122,11 +128,11 @@ export const CareerRecommendationsScreen: React.FC = () => {
 
                   <div className="text-right shrink-0">
                     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                      roleInfo.matchScore >= 85 
+                      roleInfo.dynamicMatchScore >= 75 
                         ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' 
                         : 'bg-indigo-500/10 text-indigo-300 border border-indigo-500/30'
                     }`}>
-                      <Sparkles className="h-3 w-3" /> {roleInfo.matchScore}% Match
+                      <Sparkles className="h-3 w-3" /> {roleInfo.dynamicMatchScore}% Match
                     </span>
                     <span className="text-[10px] text-slate-400 block mt-1 font-mono">
                       {roleInfo.growthIndex}

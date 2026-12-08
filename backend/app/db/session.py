@@ -35,17 +35,44 @@ def sanitize_message(msg: str) -> str:
     return sanitized
 
 
+def run_schema_upgrades(engine):
+    """Executes safe non-destructive schema migrations for user verification, roles, and status."""
+    try:
+        with engine.begin() as conn:
+            dialect = engine.dialect.name
+            if dialect == "sqlite":
+                cols = [row[1] for row in conn.execute(text("PRAGMA table_info(users)"))]
+                if "is_verified" not in cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN is_verified BOOLEAN DEFAULT 0"))
+                if "verified_at" not in cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN verified_at TIMESTAMP NULL"))
+                if "role" not in cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN role VARCHAR(50) DEFAULT 'student'"))
+                if "is_active" not in cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN is_active BOOLEAN DEFAULT 1"))
+                if "suspended_reason" not in cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN suspended_reason VARCHAR(255) NULL"))
+            else:
+                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE"))
+                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS verified_at TIMESTAMPTZ NULL"))
+                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(50) DEFAULT 'student'"))
+                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE"))
+                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS suspended_reason VARCHAR(255) NULL"))
+    except Exception as exc:
+        logger.warning("Schema upgrade check notice: %s", sanitize_message(str(exc)))
+
+
 def get_engine():
     """Initializes and returns the SQLAlchemy engine lazily.
     
-    Safe when DATABASE_URL is not configured: returns None without crashing.
-    Configures SSL and pool recycling optimized for Supabase Session Pooler.
+    Uses PostgreSQL/Supabase when DATABASE_URL is configured.
+    Falls back to a local SQLite database for preview and development environments.
     """
     global _engine
-    if not settings.is_database_configured:
-        return None
+    if _engine is not None:
+        return _engine
 
-    if _engine is None:
+    if settings.is_database_configured:
         try:
             db_uri = settings.sqlalchemy_database_uri
             connect_args: Dict[str, Any] = {}
@@ -55,24 +82,45 @@ def get_engine():
                 connect_args["sslmode"] = "require"
 
             # Supabase Session Pooler optimization:
-            # - pool_pre_ping: tests connection liveness before checkout
-            # - pool_recycle: recycles connections to prevent stale pooler disconnects
-            # - pool_size: matches pooler concurrency limits without exhausting slots
-            _engine = create_engine(
+            pg_engine = create_engine(
                 db_uri,
                 pool_pre_ping=True,
                 pool_recycle=300,
                 pool_size=5,
                 max_overflow=10,
-                pool_timeout=30,
+                pool_timeout=10,
                 connect_args=connect_args,
                 echo=settings.DEBUG and not settings.is_supabase,
             )
-            logger.info("Initialized database engine for: %s", settings.masked_database_uri)
+            # Test connectivity
+            with pg_engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            logger.info("Successfully connected to PostgreSQL database: %s", settings.masked_database_uri)
+            Base.metadata.create_all(bind=pg_engine)
+            run_schema_upgrades(pg_engine)
+            _engine = pg_engine
+            return _engine
         except Exception as exc:
-            logger.warning("Could not initialize database engine: %s", sanitize_message(str(exc)))
-            return None
-    return _engine
+            logger.warning(
+                "Remote PostgreSQL connection failed (%s). Falling back to resilient local storage.",
+                sanitize_message(str(exc)),
+            )
+
+    # Local development / preview SQLite database fallback
+    try:
+        sqlite_uri = "sqlite:///./careerai_local.db"
+        _engine = create_engine(
+            sqlite_uri,
+            connect_args={"check_same_thread": False},
+            echo=False,
+        )
+        logger.info("Initialized local SQLite storage engine.")
+        Base.metadata.create_all(bind=_engine)
+        run_schema_upgrades(_engine)
+        return _engine
+    except Exception as exc:
+        logger.warning("Could not initialize local SQLite engine: %s", sanitize_message(str(exc)))
+        return None
 
 
 def get_session_factory() -> Optional[sessionmaker]:
@@ -162,6 +210,12 @@ def check_db_connection() -> Tuple[bool, str, Optional[float]]:
     start_time = time.perf_counter()
     try:
         with engine.connect() as conn:
+            # Check dialect
+            if engine.dialect.name == "sqlite":
+                conn.execute(text("SELECT sqlite_version()")).fetchone()
+                latency_ms = round((time.perf_counter() - start_time) * 1000, 2)
+                return True, "Connected to database successfully.", latency_ms
+
             # Query standard PostgreSQL version and session
             result = conn.execute(text("SELECT version(), current_database()")).fetchone()
             latency_ms = round((time.perf_counter() - start_time) * 1000, 2)

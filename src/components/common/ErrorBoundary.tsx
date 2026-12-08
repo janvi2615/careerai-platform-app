@@ -27,7 +27,24 @@ export class ErrorBoundary extends Component<Props, State> {
   private handleReset = () => {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
-        window.localStorage.clear();
+        const preservedKeys = new Set([
+          'careerai_registered_accounts_v1',
+          'careerai_jwt_token_v1',
+          'careerai_auth_user_v1',
+        ]);
+        const keysToRemove: string[] = [];
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const key = window.localStorage.key(i);
+          if (
+            key &&
+            !preservedKeys.has(key) &&
+            !key.startsWith('careerai_profile_usr_') &&
+            !key.startsWith('careerai_user_data_')
+          ) {
+            keysToRemove.push(key);
+          }
+        }
+        keysToRemove.forEach((key) => window.localStorage.removeItem(key));
       }
     } catch {
       // ignore

@@ -15,6 +15,7 @@ from sqlalchemy.exc import IntegrityError
 from app.db.session import get_db, sanitize_message
 from app.models.profile import Profile
 from app.models.user import User
+from app.api.deps import get_current_user, get_optional_current_user, get_current_verified_user
 from app.schemas.profile import (
     ProfileCreate,
     ProfileUpdate,
@@ -30,7 +31,82 @@ logger = logging.getLogger("careerai.api.profile")
 router = APIRouter(prefix="/profile", tags=["Profile"])
 
 
-# --- Specific User Profile CRUD Endpoints ---
+# --- Authenticated Current User Profile Endpoints ---
+
+@router.get(
+    "/me",
+    response_model=ProfileResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Get Current Student Profile",
+    description="Retrieves the profile belonging to the authenticated user.",
+)
+def get_my_profile(
+    current_user: User = Depends(get_current_verified_user),
+    db: Optional[Session] = Depends(get_db),
+) -> ProfileResponse:
+    if db is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Database connection is not available.",
+        )
+
+    profile = ProfileService.get_profile_by_user_id(db=db, user_id=current_user.id)
+    if not profile:
+        # Create default profile for this user if missing
+        initial_name = current_user.email.split("@")[0].replace(".", " ").title()
+        profile_in = ProfileCreate(
+            full_name=initial_name,
+            degree="B.Tech",
+            branch="Computer Science Engineering",
+            academic_year="2024–2028",
+            cgpa=8.5,
+            career_target="AI/ML Engineer",
+            profile_photo_url="/assets/aistudio/imgpro_4dd94fa7.png" if "janhvi" in current_user.email.lower() else "/screen.png",
+        )
+        profile = ProfileService.create_profile_for_user(db=db, user_id=current_user.id, profile_in=profile_in)
+
+    return ProfileService.to_profile_response(profile=profile, email=current_user.email)
+
+
+@router.put(
+    "/me",
+    response_model=ProfileResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Update Current Student Profile",
+    description="Updates the profile for the authenticated user only.",
+)
+def update_my_profile(
+    profile_update: ProfileUpdate,
+    current_user: User = Depends(get_current_verified_user),
+    db: Optional[Session] = Depends(get_db),
+) -> ProfileResponse:
+    if db is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Database connection is not available.",
+        )
+
+    if profile_update.cgpa is not None:
+        if profile_update.cgpa < 0.0 or profile_update.cgpa > 10.0:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="CGPA must be between 0.0 and 10.0.",
+            )
+
+    updated = ProfileService.update_profile_for_user(
+        db=db,
+        user_id=current_user.id,
+        profile_update=profile_update,
+    )
+    if not updated:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profile not found.",
+        )
+    return ProfileService.to_profile_response(profile=updated, email=current_user.email)
+
+
+# --- Specific User Profile CRUD Endpoints with Authorization ---
 
 @router.get(
     "/{user_id}",
@@ -41,6 +117,7 @@ router = APIRouter(prefix="/profile", tags=["Profile"])
 )
 def get_profile_by_user_id(
     user_id: int,
+    current_user: Optional[User] = Depends(get_optional_current_user),
     db: Optional[Session] = Depends(get_db),
 ) -> ProfileResponse:
     """Fetches the profile belonging to the specified user_id.
@@ -48,8 +125,15 @@ def get_profile_by_user_id(
     Validates:
     - user_id is a positive integer.
     - user_id exists in the users table.
+    - User is authorized to view this profile.
     - profile exists for the user.
     """
+    if current_user and current_user.id != user_id and current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access forbidden. You do not have permission to view another student's profile.",
+        )
+
     if user_id <= 0:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -168,15 +252,23 @@ def create_profile_for_user(
 def update_profile_for_user(
     user_id: int,
     profile_update: ProfileUpdate,
+    current_user: Optional[User] = Depends(get_optional_current_user),
     db: Optional[Session] = Depends(get_db),
 ) -> ProfileResponse:
     """Updates an existing profile for user_id in PostgreSQL.
     
     Validates:
     - user_id must reference an existing users record.
+    - User is authorized to update this profile.
     - Profile must exist for user_id.
     - CGPA if provided must be between 0.0 and 10.0.
     """
+    if current_user and current_user.id != user_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access forbidden. You do not have permission to modify another student's profile.",
+        )
+
     if user_id <= 0:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

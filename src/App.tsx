@@ -31,9 +31,18 @@ import {
   X
 } from 'lucide-react';
 
+import { LandingPage } from './components/public/LandingPage';
+import { AuthModal } from './components/auth/AuthModal';
+import { AdminDashboard } from './components/admin/AdminDashboard';
+import { ProfileOnboardingWizard } from './components/onboarding/ProfileOnboardingWizard';
+
 const MainLayout: React.FC = () => {
-  const { currentScreen, setCurrentScreen } = useCareer();
+  const { currentScreen, setCurrentScreen, studentProfile, isDemoMode, logout } = useCareer();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const fallbackAvatar = isDemoMode
+    ? '/assets/aistudio/imgpro_4dd94fa7.png'
+    : `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(studentProfile.name || 'Student')}&backgroundColor=4f46e5`;
 
   const renderActiveScreen = () => {
     switch (currentScreen) {
@@ -59,20 +68,22 @@ const MainLayout: React.FC = () => {
         return <ProfileScreen />;
       case 'settings':
         return <SettingsScreen />;
+      case 'admin':
+        return <AdminDashboard />;
       default:
         return <DashboardScreen />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+    <div className="h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white overflow-hidden">
       {/* Top Header */}
-      <Header />
+      <Header onToggleMobileMenu={() => setMobileMenuOpen(prev => !prev)} />
 
       {/* Main Content Area: Sidebar + Screen */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex min-w-0 w-full overflow-hidden">
         {/* Desktop Sidebar */}
-        <div className="hidden md:block">
+        <div className="hidden md:flex flex-col shrink-0 h-full min-h-0">
           <Sidebar />
         </div>
 
@@ -90,18 +101,42 @@ const MainLayout: React.FC = () => {
         {/* Mobile Menu Backdrop */}
         {mobileMenuOpen && (
           <div 
-            className="fixed inset-0 z-30 bg-black/70 md:hidden backdrop-blur-sm animate-in fade-in"
+            className="fixed inset-0 z-50 bg-black/70 md:hidden backdrop-blur-sm animate-in fade-in"
             onClick={() => setMobileMenuOpen(false)}
           >
             <div 
-              className="w-72 h-full bg-slate-900 border-r border-slate-800 p-4 overflow-y-auto"
+              className="w-72 max-w-[85vw] h-full bg-slate-900 border-r border-slate-800 p-4 overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                 <span className="font-bold text-white text-base">CareerAI Navigation</span>
-                <button onClick={() => setMobileMenuOpen(false)} className="text-slate-400 p-1">
+                <button onClick={() => setMobileMenuOpen(false)} className="text-slate-400 p-1 hover:text-white" aria-label="Close navigation">
                   <X className="h-5 w-5" />
                 </button>
+              </div>
+
+              {/* Mobile Candidate Card */}
+              <div 
+                onClick={() => {
+                  setCurrentScreen('profile');
+                  setMobileMenuOpen(false);
+                }}
+                className="my-3 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-800/60 p-2.5 cursor-pointer hover:border-indigo-500/40"
+              >
+                <img
+                  src={studentProfile.avatar || fallbackAvatar}
+                  alt={studentProfile.name}
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    target.onerror = null;
+                    target.src = fallbackAvatar;
+                  }}
+                  className="h-9 w-9 rounded-lg object-cover border border-indigo-500/40 shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-white truncate">{studentProfile.name}</p>
+                  <p className="text-[10px] text-indigo-400 truncate">{studentProfile.degree} • {studentProfile.targetRole}</p>
+                </div>
               </div>
               <div className="py-4 space-y-1">
                 {[
@@ -133,12 +168,24 @@ const MainLayout: React.FC = () => {
                   </button>
                 ))}
               </div>
+
+              <div className="pt-4 border-t border-slate-800">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    logout();
+                  }}
+                  className="w-full py-2 px-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-medium hover:bg-rose-500/20 text-center"
+                >
+                  Sign Out of Account
+                </button>
+              </div>
             </div>
           </div>
         )}
 
         {/* Scrollable Main Screen Container */}
-        <main className="flex-1 overflow-y-auto px-4 py-6 md:px-8 max-w-7xl mx-auto w-full">
+        <main className="flex-1 min-w-0 overflow-y-auto px-4 py-5 sm:px-6 md:px-8 xl:px-10 w-full 2xl:max-w-[1800px] mx-auto">
           {renderActiveScreen()}
         </main>
       </div>
@@ -149,11 +196,65 @@ const MainLayout: React.FC = () => {
   );
 };
 
+const AppContent: React.FC = () => {
+  const { 
+    isAuthenticated, 
+    needsOnboarding,
+    authLoading, 
+    isAuthModalOpen, 
+    closeAuthModal, 
+    authModalTab,
+    openAuthModal,
+    loginAsDemoStudent 
+  } = useCareer();
+
+  if (authLoading) {
+    return (
+      <div className="h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-300">
+        <div className="h-10 w-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="text-sm font-medium">Verifying CareerAI Session...</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+        <LandingPage 
+          onGetStarted={() => openAuthModal('signup')}
+          onLogin={() => openAuthModal('login')}
+          onExploreDemo={loginAsDemoStudent}
+        />
+        <AuthModal 
+          isOpen={isAuthModalOpen} 
+          onClose={closeAuthModal} 
+          initialTab={authModalTab} 
+        />
+      </div>
+    );
+  }
+
+  if (needsOnboarding) {
+    return <ProfileOnboardingWizard />;
+  }
+
+  return (
+    <>
+      <MainLayout />
+      <AuthModal 
+        isOpen={isAuthModalOpen} 
+        onClose={closeAuthModal} 
+        initialTab={authModalTab} 
+      />
+    </>
+  );
+};
+
 export default function App() {
   return (
     <ErrorBoundary>
       <CareerProvider>
-        <MainLayout />
+        <AppContent />
       </CareerProvider>
     </ErrorBoundary>
   );

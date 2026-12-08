@@ -15,7 +15,7 @@ import {
 import { useCareer } from '../../context/CareerContext';
 
 export const ProjectRecommendationsScreen: React.FC = () => {
-  const { recommendedProjects } = useCareer();
+  const { recommendedProjects, studentProfile } = useCareer();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopyPrompt = async (prompt: string, id: string) => {
@@ -36,16 +36,16 @@ export const ProjectRecommendationsScreen: React.FC = () => {
       <div className="border-b border-slate-800 pb-5">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-2xl font-bold text-white tracking-tight">
-                High-Impact Portfolio Projects
+                Recommended Portfolio Projects
               </h1>
               <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-400 border border-emerald-500/30">
-                Tier-1 Recruiter Vetted
+                Tailored for {studentProfile.targetRole}
               </span>
             </div>
             <p className="text-xs md:text-sm text-slate-400 mt-1">
-              Move beyond toy tutorials. These capstones demonstrate high-performance model architectures, vector indexing, distributed training, and low-latency inference pipelines aligned with AI/ML Engineer standards.
+              Capstone blueprints dynamically selected to strengthen your <span className="text-slate-200 font-semibold">{studentProfile.targetRole}</span> portfolio and close your highest-priority technical skill gaps.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export const ProjectRecommendationsScreen: React.FC = () => {
               <Sparkles className="h-3.5 w-3.5 text-indigo-400" /> Recruiter Rule:
             </span>
             <p className="text-[11px] text-slate-300 mt-0.5">
-              1 system project with real benchmark numbers beats 5 basic tutorial apps in final committee hiring reviews.
+              1 deployed project with measurable benchmarks beats 5 tutorial clones in technical hiring reviews.
             </p>
           </div>
         </div>

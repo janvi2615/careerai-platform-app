@@ -12,14 +12,10 @@ from sqlalchemy.exc import IntegrityError
 from app.db.session import get_db, sanitize_message
 from app.models.user import User
 from app.schemas.profile import UserCreate, UserResponse
+from app.core.security import hash_password
 
 logger = logging.getLogger("careerai.api.users")
 router = APIRouter(prefix="/users", tags=["Users"])
-
-
-def hash_password(password: str) -> str:
-    """Safely produces a SHA-256 hash digest for storage."""
-    return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
 @router.post(

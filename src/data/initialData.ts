@@ -13,7 +13,7 @@ export const INITIAL_STUDENT_PROFILE: StudentProfile = {
   id: 'usr_janhvi_2028',
   name: 'Janhvi Rathore',
   email: 'janvirathore2603@gmail.com',
-  avatar: '/screen.png',
+  avatar: '/assets/aistudio/imgpro_4dd94fa7.png',
   rollNumber: '',
   degree: 'B.Tech',
   branch: 'Computer Science Engineering (CSE) – Core',
@@ -75,6 +75,42 @@ export const ROLE_INTELLIGENCE_CATALOG: RoleIntelligenceInfo[] = [
     topCompanies: ['Google DeepMind', 'Microsoft AI', 'Amazon AWS AI', 'NVIDIA', 'Razorpay AI', 'CRED'],
     primaryStack: ['Python', 'NumPy', 'Pandas', 'PyTorch', 'Transformers', 'FastAPI', 'MLOps', 'Vector DBs'],
     summary: 'High-growth sector focused on training, fine-tuning, and deploying modern machine learning, deep learning, NLP, and generative AI models into low-latency production pipelines.'
+  },
+  {
+    role: 'Full Stack Developer',
+    category: 'Software Engineering',
+    matchScore: 86,
+    averageCtcLPA: { min: 10, max: 28 },
+    growthIndex: '+29% YoY',
+    demandTrend: 'Surging',
+    openingsIndex: 97,
+    topCompanies: ['Razorpay', 'Swiggy', 'CRED', 'Atlassian', 'Microsoft', 'Postman'],
+    primaryStack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'MongoDB', 'Docker'],
+    summary: 'Versatile product engineering role building modern web interfaces, scalable REST/GraphQL backends, and production cloud deployments.'
+  },
+  {
+    role: 'Software Development Engineer (SDE)',
+    category: 'Core Software Engineering',
+    matchScore: 89,
+    averageCtcLPA: { min: 14, max: 42 },
+    growthIndex: '+26% YoY',
+    demandTrend: 'Surging',
+    openingsIndex: 98,
+    topCompanies: ['Google', 'Amazon', 'Microsoft', 'Atlassian', 'Uber', 'Adobe'],
+    primaryStack: ['DSA', 'C++ / Java / Python', 'System Design', 'SQL', 'OS & CN', 'Microservices'],
+    summary: 'Core engineering track focused on algorithmic problem-solving, scalable distributed backend systems, clean code architecture, and high-reliability services.'
+  },
+  {
+    role: 'Data Analyst',
+    category: 'Data & Business Analytics',
+    matchScore: 82,
+    averageCtcLPA: { min: 7, max: 18 },
+    growthIndex: '+24% YoY',
+    demandTrend: 'High Growth',
+    openingsIndex: 92,
+    topCompanies: ['Flipkart', 'Swiggy', 'Deloitte', 'Fractal Analytics', 'Mu Sigma', 'Amazon'],
+    primaryStack: ['SQL', 'Python (Pandas)', 'Excel', 'Power BI', 'Tableau', 'Statistics'],
+    summary: 'Transforms raw product and business data into executive KPI dashboards, cohort retention insights, and statistical A/B testing recommendations.'
   },
   {
     role: 'Full Stack Software Engineer',

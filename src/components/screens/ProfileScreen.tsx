@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   User, 
   Mail, 
@@ -21,12 +21,20 @@ import { useCareer } from '../../context/CareerContext';
 import { CollegeTier, JobRole } from '../../types';
 
 export const ProfileScreen: React.FC = () => {
-  const { studentProfile, updateStudentProfile } = useCareer();
+  const { isDemoMode, studentProfile, updateStudentProfile } = useCareer();
   const [formData, setFormData] = useState({ ...studentProfile });
   const [newSkillName, setNewSkillName] = useState('');
   const [newSkillLevel, setNewSkillLevel] = useState(80);
   const [newCompany, setNewCompany] = useState('');
   const [savedSuccess, setSavedSuccess] = useState(false);
+
+  useEffect(() => {
+    setFormData({ ...studentProfile });
+  }, [studentProfile]);
+
+  const fallbackAvatar = isDemoMode
+    ? '/assets/aistudio/imgpro_4dd94fa7.png'
+    : `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(formData.name || studentProfile.name || 'Student')}&backgroundColor=4f46e5`;
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -135,17 +143,14 @@ export const ProfileScreen: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 pt-2">
             <div className="relative shrink-0">
               <img
-                src={formData.avatar || studentProfile.avatar}
+                src={formData.avatar || studentProfile.avatar || fallbackAvatar}
                 alt={studentProfile.name}
                 onError={(e) => {
                   const target = e.currentTarget;
-                  if (!target.dataset.fallback) {
-                    target.dataset.fallback = 'true';
-                    target.src = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
-                  }
+                  target.onerror = null;
+                  target.src = fallbackAvatar;
                 }}
                 className="h-28 w-28 md:h-32 md:w-32 rounded-2xl object-cover border-2 border-indigo-500/50 shadow-xl shadow-indigo-950/50"
-                referrerPolicy="no-referrer"
               />
               <div className="absolute -bottom-2 -right-2 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white border-2 border-slate-900 flex items-center gap-1 shadow">
                 <CheckCircle2 className="h-3 w-3" /> Active
@@ -178,7 +183,7 @@ export const ProfileScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    const updated = { ...formData, avatar: '/screen.png' };
+                    const updated = { ...formData, avatar: fallbackAvatar };
                     setFormData(updated);
                     updateStudentProfile(updated);
                     setSavedSuccess(true);
@@ -256,20 +261,34 @@ export const ProfileScreen: React.FC = () => {
               <input
                 type="number"
                 step="0.05"
-                min="5.0"
+                min="0"
                 max="10.0"
                 value={formData.cgpa}
-                onChange={(e) => setFormData({ ...formData, cgpa: parseFloat(e.target.value) || 8.5 })}
+                onChange={(e) => setFormData({ ...formData, cgpa: parseFloat(e.target.value) || 0 })}
                 className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-slate-300 font-medium block mb-1">Email Address</label>
+              <label className="text-slate-300 font-medium block mb-1">DSA Problems Solved</label>
               <input
-                type="email"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                type="number"
+                min="0"
+                max="5000"
+                value={formData.problemsSolved}
+                onChange={(e) => setFormData({ ...formData, problemsSolved: parseInt(e.target.value, 10) || 0 })}
+                className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="text-slate-300 font-medium block mb-1">Completed Projects Count</label>
+              <input
+                type="number"
+                min="0"
+                max="50"
+                value={formData.projectsCount}
+                onChange={(e) => setFormData({ ...formData, projectsCount: parseInt(e.target.value, 10) || 0 })}
                 className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none"
               />
             </div>
@@ -294,12 +313,15 @@ export const ProfileScreen: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, targetRole: e.target.value as JobRole })}
                 className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-emerald-400 font-medium focus:border-indigo-500 focus:outline-none"
               >
-                <option value="AI/ML Engineer">AI/ML Engineer (Primary Target)</option>
+                <option value="Full Stack Developer">Full Stack Developer</option>
                 <option value="Full Stack Software Engineer">Full Stack Software Engineer</option>
-                <option value="Data Scientist">Data Scientist</option>
-                <option value="DevOps & Cloud Engineer">DevOps & Cloud Engineer</option>
+                <option value="AI/ML Engineer">AI/ML Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Software Development Engineer (SDE)">Software Development Engineer (SDE)</option>
+                <option value="Cloud & DevOps Engineer">Cloud & DevOps Engineer</option>
+                <option value="Data Engineer">Data Engineer</option>
+                <option value="Systems / Embedded Engineer">Systems / Embedded Engineer</option>
                 <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
-                <option value="Product Manager (APM)">Product Manager (APM)</option>
               </select>
             </div>
           </div>

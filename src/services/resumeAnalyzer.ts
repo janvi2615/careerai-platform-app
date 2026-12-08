@@ -2,50 +2,82 @@ import { ResumeReport, ResumeAuditItem, JobRole } from '../types';
 
 const ROLE_KEYWORDS: Record<JobRole, string[]> = {
   'AI/ML Engineer': [
-    'Python', 'NumPy', 'Pandas', 'Matplotlib', 'Statistics', 'SQL', 
-    'Machine Learning', 'Deep Learning', 'PyTorch', 'TensorFlow', 
+    'Python', 'NumPy', 'Pandas', 'Matplotlib', 'Statistics', 'SQL',
+    'Machine Learning', 'Deep Learning', 'PyTorch', 'TensorFlow',
     'Scikit-Learn', 'NLP', 'Transformers', 'Generative AI', 'MLOps', 'FastAPI', 'Docker'
   ],
   'Machine Learning / AI Engineer': [
-    'Python', 'NumPy', 'Pandas', 'Matplotlib', 'Statistics', 'SQL', 
-    'Machine Learning', 'Deep Learning', 'PyTorch', 'TensorFlow', 
+    'Python', 'NumPy', 'Pandas', 'Matplotlib', 'Statistics', 'SQL',
+    'Machine Learning', 'Deep Learning', 'PyTorch', 'TensorFlow',
     'Scikit-Learn', 'NLP', 'Transformers', 'Generative AI', 'MLOps', 'FastAPI', 'Docker'
   ],
+  'Full Stack Developer': [
+    'React', 'TypeScript', 'JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'MongoDB',
+    'REST API', 'Tailwind', 'Git', 'Docker', 'Redis', 'AWS', 'CI/CD', 'Testing'
+  ],
   'Full Stack Software Engineer': [
-    'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'REST API', 
+    'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'REST API',
     'GraphQL', 'AWS', 'CI/CD', 'Git', 'Tailwind', 'Microservices', 'Unit Testing', 'Jest'
   ],
+  'Software Development Engineer (SDE)': [
+    'Data Structures', 'Algorithms', 'C++', 'Java', 'Python', 'System Design',
+    'SQL', 'Operating Systems', 'Distributed Systems', 'REST API', 'Git', 'Docker',
+    'Multithreading', 'Microservices', 'Unit Testing'
+  ],
+  'Data Analyst': [
+    'SQL', 'Python', 'Excel', 'Power BI', 'Tableau', 'Pandas', 'NumPy',
+    'Statistics', 'Data Visualization', 'ETL', 'A/B Testing', 'PostgreSQL',
+    'Data Cleaning', 'Dashboard', 'Reporting'
+  ],
   'Cloud & DevOps Engineer': [
-    'Kubernetes', 'Docker', 'Terraform', 'AWS', 'GCP', 'CI/CD', 'Linux', 
+    'Kubernetes', 'Docker', 'Terraform', 'AWS', 'GCP', 'CI/CD', 'Linux',
     'Prometheus', 'Grafana', 'Ansible', 'Bash', 'GitHub Actions', 'Networking', 'Security'
   ],
   'Data Engineer': [
-    'Python', 'SQL', 'Apache Spark', 'Kafka', 'Airflow', 'Snowflake', 'PostgreSQL', 
+    'Python', 'SQL', 'Apache Spark', 'Kafka', 'Airflow', 'Snowflake', 'PostgreSQL',
     'ETL Pipelines', 'dbt', 'BigQuery', 'Data Modeling', 'AWS S3', 'Data Warehousing'
   ],
   'Systems / Embedded Engineer': [
-    'C', 'C++', 'Linux Kernel', 'RTOS', 'Microcontrollers', 'Device Drivers', 
+    'C', 'C++', 'Linux Kernel', 'RTOS', 'Microcontrollers', 'Device Drivers',
     'GDB', 'Memory Management', 'Multithreading', 'Sockets', 'ARM', 'Assembly'
   ],
   'Cybersecurity Analyst': [
-    'Network Security', 'Wireshark', 'SIEM', 'Penetration Testing', 'Burp Suite', 
+    'Network Security', 'Wireshark', 'SIEM', 'Penetration Testing', 'Burp Suite',
     'SOC', 'Vulnerability Assessment', 'OWASP Top 10', 'Cryptography', 'Linux', 'Splunk'
   ],
 };
 
 const ACTION_VERBS = [
-  'architected', 'engineered', 'spearheaded', 'orchestrated', 'implemented', 
+  'architected', 'engineered', 'spearheaded', 'orchestrated', 'implemented',
   'optimized', 'refactored', 'accelerated', 'designed', 'developed', 'deployed',
-  'reduced', 'increased', 'generated', 'streamlined', 'automated', 'integrated'
+  'reduced', 'increased', 'generated', 'streamlined', 'automated', 'integrated',
+  'built', 'analyzed', 'created', 'led', 'improved'
 ];
 
 export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeReport {
   const text = (rawText || '').trim();
+  const role = targetRole || 'Full Stack Developer';
+  const targetKeywords = ROLE_KEYWORDS[role] || ROLE_KEYWORDS['Full Stack Developer'];
+
+  // Clean zeroed empty state when the student has not pasted a resume yet
+  if (!text) {
+    return {
+      score: 0,
+      atsReadability: 0,
+      impactVerbScore: 0,
+      quantificationScore: 0,
+      keywordMatchScore: 0,
+      summary: `Paste your resume text to calculate your ATS score, matched keywords, and missing ${role} keywords.`,
+      matchedKeywords: [],
+      missingKeywords: [...targetKeywords],
+      bulletFeedback: [],
+      lastUpdated: 'Not analyzed yet',
+    };
+  }
+
   const lowerText = text.toLowerCase();
 
   // 1. Keyword analysis
-  const role = targetRole || 'AI/ML Engineer';
-  const targetKeywords = ROLE_KEYWORDS[role] || ROLE_KEYWORDS['AI/ML Engineer'];
   const matchedKeywords: string[] = [];
   const missingKeywords: string[] = [];
 
@@ -68,7 +100,7 @@ export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeR
   });
   const impactVerbScore = Math.min(Math.round((actionVerbCount / 6) * 100), 100);
 
-  // 3. Metric Quantification analysis (numbers, percentages, metrics like 10k, 40%, $500, 2x)
+  // 3. Metric Quantification analysis
   const metricRegex = /(\b\d+([.,]\d+)?\s?(%|x|k|ms|s|lpa|users|queries|requests|hours|seconds|fps|\$)|reduced by|increased by|scaled to)/gi;
   const metricMatches = text.match(metricRegex);
   const metricCount = metricMatches ? metricMatches.length : 0;
@@ -77,14 +109,16 @@ export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeR
   // 4. ATS formatting and length analysis
   const lines = text.split('\n').filter(l => l.trim().length > 0);
   let atsReadability = 92;
-  if (text.length < 200) atsReadability = 45;
-  else if (text.length < 500) atsReadability = 70;
+  if (text.length < 150) atsReadability = 35;
+  else if (text.length < 350) atsReadability = 62;
+  else if (text.length < 600) atsReadability = 78;
+  if (lines.length < 4) atsReadability = Math.min(atsReadability, 50);
 
   // 5. Total composite ATS score
   const score = Math.round(
-    keywordMatchScore * 0.35 +
-    impactVerbScore * 0.25 +
-    quantificationScore * 0.25 +
+    keywordMatchScore * 0.40 +
+    impactVerbScore * 0.22 +
+    quantificationScore * 0.23 +
     atsReadability * 0.15
   );
 
@@ -95,17 +129,17 @@ export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeR
     bulletFeedback.push({
       type: 'warning',
       category: 'Impact',
-      title: 'Missing Quantifiable Business Impact',
-      description: 'Many bullet points explain what you did, but not the measurable result (e.g. latency drop, user scale, efficiency gain).',
-      originalText: 'Created an e-commerce backend with Node.js and MongoDB.',
-      suggestedRewrite: 'Engineered high-throughput REST API using Node.js and MongoDB indexing, supporting 15,000+ daily requests with 99.8% uptime.'
+      title: 'Add Quantifiable Impact Metrics',
+      description: 'Include concrete numbers (latency drop, users served, accuracy %, query speedup) to prove engineering impact.',
+      originalText: 'Built a web application backend with a database.',
+      suggestedRewrite: 'Engineered REST APIs with indexed SQL queries supporting 10,000+ daily requests and cutting p95 latency by 38%.'
     });
   } else {
     bulletFeedback.push({
       type: 'success',
       category: 'Impact',
       title: 'Strong Metrics & Quantification',
-      description: 'Your bullets feature concrete numerical impact percentages and latency benchmarks that catch recruiter attention.'
+      description: 'Your resume bullets include measurable numbers and outcomes that stand out to technical recruiters.'
     });
   }
 
@@ -113,10 +147,17 @@ export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeR
     bulletFeedback.push({
       type: 'warning',
       category: 'Keywords',
-      title: `Missing High-Priority ${targetRole} Keywords`,
-      description: `Add standard industry keywords to pass corporate ATS screens: ${missingKeywords.slice(0, 4).join(', ')}.`,
-      originalText: 'Used database and cloud deployment tools for the project.',
-      suggestedRewrite: `Integrated ${missingKeywords[0] || 'Redis'} for sub-10ms caching and automated deployment using ${missingKeywords[1] || 'Docker'} containers.`
+      title: `Missing High-Priority ${role} Keywords`,
+      description: `Include relevant skills you have worked with to pass ATS filters: ${missingKeywords.slice(0, 5).join(', ')}.`,
+      originalText: 'Worked on backend and deployment tools for my project.',
+      suggestedRewrite: `Implemented ${missingKeywords[0] || 'core tooling'} and automated delivery workflows with ${missingKeywords[1] || 'CI/CD'}.`
+    });
+  } else {
+    bulletFeedback.push({
+      type: 'success',
+      category: 'Keywords',
+      title: `Complete ${role} Keyword Coverage`,
+      description: 'All primary ATS benchmark keywords for your target role were detected.'
     });
   }
 
@@ -124,19 +165,28 @@ export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeR
     bulletFeedback.push({
       type: 'tip',
       category: 'Clarity',
-      title: 'Replace Passive Words with Executive Action Verbs',
-      description: 'Avoid weak passive phrasing like "Responsible for", "Helped with", or "Worked on".',
-      originalText: 'Responsible for writing unit tests and fixing bugs.',
-      suggestedRewrite: 'Spearheaded end-to-end integration test suite using Jest, boosting test coverage from 52% to 88%.'
+      title: 'Start Bullets with Strong Action Verbs',
+      description: 'Lead every project and experience bullet with ownership verbs like Engineered, Architected, Optimized, or Automated.',
+      originalText: 'Responsible for writing tests and fixing bugs.',
+      suggestedRewrite: 'Automated end-to-end test suite, raising code coverage from 48% to 86% and eliminating regression defects.'
     });
   }
 
-  bulletFeedback.push({
-    type: 'success',
-    category: 'Structure',
-    title: 'ATS Scanner Friendly Structure',
-    description: 'Header tags, chronological work experience layout, and standard font compatibility adhere to modern ATS specifications.'
-  });
+  if (text.length >= 350) {
+    bulletFeedback.push({
+      type: 'success',
+      category: 'Structure',
+      title: 'ATS-Friendly Text Structure',
+      description: 'Clean plain-text layout with clear sections parses reliably across standard corporate ATS engines.'
+    });
+  } else {
+    bulletFeedback.push({
+      type: 'warning',
+      category: 'Structure',
+      title: 'Resume Content Too Short',
+      description: 'Add your Education, Technical Skills, Projects (with 2–3 bullets each), and Experience/Achievements sections for an accurate ATS audit.'
+    });
+  }
 
   return {
     score,
@@ -144,11 +194,11 @@ export function analyzeResumeText(rawText: string, targetRole: JobRole): ResumeR
     impactVerbScore,
     quantificationScore,
     keywordMatchScore,
-    summary: score >= 80 
-      ? 'Outstanding resume profile! High ATS compliance with solid quantitative impact and relevant tech keywords.'
-      : score >= 60
-      ? 'Good foundation. Enhancing metric numbers and embedding role-specific keywords will significantly boost interview callbacks.'
-      : 'Requires optimization. Low keyword density and missing metrics may cause standard corporate ATS parsers to reject this profile.',
+    summary: score >= 80
+      ? `Strong ${role} resume! High ATS keyword alignment, solid action verbs, and clear measurable impact.`
+      : score >= 55
+      ? `Good foundation for ${role}. Adding missing role keywords and quantified project metrics will boost shortlisting odds.`
+      : `Needs optimization for ${role}. Add core role technologies, structured project bullets, and measurable outcomes.`,
     matchedKeywords,
     missingKeywords,
     bulletFeedback,

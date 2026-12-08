@@ -16,9 +16,11 @@ import {
 } from 'lucide-react';
 import { useCareer } from '../../context/CareerContext';
 import { RoadmapPhase } from '../../types';
+import { RoadmapProgressChart } from '../charts/RoadmapProgressChart';
 
 export const RoadmapScreen: React.FC = () => {
-  const { roadmapPhases, toggleRoadmapTask, studentProfile } = useCareer();
+  const { roadmapPhases, toggleRoadmapTask, studentProfile, setCurrentScreen, setIsMockModalOpen, setActiveMockQuestion, mockQuestions } = useCareer();
+  const [showVelocityChart, setShowVelocityChart] = useState(true);
   const [expandedPhases, setExpandedPhases] = useState<Record<number, boolean>>({
     1: true,
     2: true,
@@ -34,22 +36,23 @@ export const RoadmapScreen: React.FC = () => {
   const completedTasks = allTasks.filter(t => t.completed);
   const progressPercent = Math.round((completedTasks.length / (allTasks.length || 1)) * 100);
   const totalHoursLeft = allTasks.filter(t => !t.completed).reduce((acc, curr) => acc + curr.estimatedHours, 0);
+  const activePhase = roadmapPhases.find(p => p.tasks.some(t => !t.completed));
 
   return (
     <div id="roadmap-screen" className="space-y-6 pb-12">
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <h1 className="text-2xl font-bold text-white tracking-tight">
-              12-Week Zero-to-Placement Learning Roadmap
+              Personalized Learning Roadmap
             </h1>
             <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 border border-indigo-500/30">
               {studentProfile.targetRole}
             </span>
           </div>
           <p className="text-xs md:text-sm text-slate-400 mt-1">
-            Structured step-by-step milestones covering high-frequency OA patterns, low/high level system design, and mock interviews.
+            Step-by-step milestones dynamically generated from your missing {studentProfile.targetRole} skills, DSA target, and project goals.
           </p>
         </div>
 
@@ -90,18 +93,73 @@ export const RoadmapScreen: React.FC = () => {
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Current Milestone Phase</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Current Active Phase</span>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-xl font-bold text-indigo-300">Phase 2: Advanced DSA</span>
+            <span className="text-sm sm:text-base font-bold text-indigo-300 truncate">
+              {activePhase ? `Phase ${activePhase.phaseNumber}: ${activePhase.phaseTitle}` : 'All Phases Completed!'}
+            </span>
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Pace Recommendation</span>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-xl font-bold text-emerald-400">12 - 15 hrs / week</span>
+            <span className="text-xl font-bold text-emerald-400">10 - 14 hrs / week</span>
           </div>
         </div>
+      </div>
+
+      {/* Curriculum Velocity & Completion Progress Chart */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-3">
+          <div>
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <Map className="h-4 w-4 text-emerald-400" />
+              <span>Curriculum Velocity & Phase Completion Curve</span>
+            </h2>
+            <p className="text-xs text-slate-400 mt-0.5">
+              Dual-axis tracking of invested study hours vs verified milestone completion percentage across curriculum phases
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowVelocityChart(!showVelocityChart)}
+            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-700 transition-colors shrink-0 self-start sm:self-auto"
+          >
+            {showVelocityChart ? (
+              <>
+                <ChevronUp className="h-3.5 w-3.5" />
+                <span>Hide Velocity Chart</span>
+              </>
+            ) : (
+              <>
+                <ChevronDown className="h-3.5 w-3.5" />
+                <span>Show Velocity Chart</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {showVelocityChart && (
+          <div className="py-2">
+            <RoadmapProgressChart roadmapPhases={roadmapPhases} />
+            <div className="mt-3 flex items-center justify-center gap-6 text-[11px] text-slate-400 flex-wrap">
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block" />
+                Line: Completion Rate (%)
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded bg-indigo-500 inline-block" />
+                Indigo Bar: Invested Hours
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded bg-slate-700 inline-block" />
+                Gray Bar: Total Planned Hours
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Phases Timeline List */}
@@ -205,21 +263,39 @@ export const RoadmapScreen: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Right: Est time & External Link */}
+                        {/* Right: Est time & External/Internal Resource Link */}
                         <div className="flex items-center gap-3 sm:self-center shrink-0 pl-8 sm:pl-0">
                           <span className="flex items-center gap-1 text-[11px] text-slate-400 font-mono">
                             <Clock className="h-3 w-3" /> {task.estimatedHours}h
                           </span>
 
-                          <a
-                            href={task.resourceUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="flex items-center gap-1 text-xs font-semibold text-indigo-400 hover:text-indigo-300 rounded bg-slate-800/80 px-2.5 py-1 border border-slate-700 transition-colors"
-                          >
-                            <span>{task.resourceTitle.split(' ')[0]}</span>
-                            <ExternalLink className="h-3 w-3" />
-                          </a>
+                          {task.resourceUrl.startsWith('#') ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (task.resourceUrl === '#projects') setCurrentScreen('projects');
+                                else if (task.resourceUrl === '#resume') setCurrentScreen('resume_analyzer');
+                                else if (task.resourceUrl === '#mock') {
+                                  setActiveMockQuestion(mockQuestions[0]);
+                                  setIsMockModalOpen(true);
+                                }
+                              }}
+                              className="flex items-center gap-1 text-xs font-semibold text-indigo-400 hover:text-indigo-300 rounded bg-slate-800/80 px-2.5 py-1 border border-slate-700 transition-colors cursor-pointer"
+                            >
+                              <span>Open Tool</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </button>
+                          ) : (
+                            <a
+                              href={task.resourceUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="flex items-center gap-1 text-xs font-semibold text-indigo-400 hover:text-indigo-300 rounded bg-slate-800/80 px-2.5 py-1 border border-slate-700 transition-colors"
+                            >
+                              <span>{task.resourceTitle.split(' ')[0]}</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
                         </div>
                       </div>
                     );

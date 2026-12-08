@@ -2,7 +2,10 @@ export type CollegeTier = 'Tier 1' | 'Tier 2' | 'Tier 3';
 
 export type JobRole = 
   | 'AI/ML Engineer'
+  | 'Full Stack Developer'
   | 'Full Stack Software Engineer'
+  | 'Software Development Engineer (SDE)'
+  | 'Data Analyst'
   | 'Machine Learning / AI Engineer'
   | 'Cloud & DevOps Engineer'
   | 'Data Engineer'
@@ -50,6 +53,31 @@ export interface PredictionFactor {
   recommendation?: string;
 }
 
+export interface CriteriaScoreItem {
+  id: 'cgpa' | 'dsa' | 'skills' | 'projects_resume';
+  label: string;
+  weightPercent: number;
+  scoreOutOf100: number;
+  weightedPoints: number;
+  currentSummary: string;
+  targetBenchmark: string;
+  status: 'strong' | 'moderate' | 'needs_work';
+}
+
+export interface TierEligibilityItem {
+  tier: 'Tier-1 Product' | 'Tier-2 Startups' | 'Service-Based';
+  examples: string;
+  ctcRange: string;
+  readinessScore: number;
+  eligible: boolean;
+  requirements: {
+    label: string;
+    target: string;
+    actual: string;
+    met: boolean;
+  }[];
+}
+
 export interface PredictionResult {
   overallProbability: number; // 0 - 100%
   tierBreakdown: {
@@ -58,6 +86,8 @@ export interface PredictionResult {
     tier3Enterprise: number; // e.g., TCS Digital, Infosys SP, Cognizant (CTC 6-10 LPA)
     startupGrowth: number; // e.g., Fast paced funded startups (CTC 10-18 LPA)
   };
+  criteriaBreakdown: CriteriaScoreItem[];
+  tierEligibility: TierEligibilityItem[];
   confidenceScore: number;
   expectedCtcRange: {
     min: number;
@@ -206,4 +236,59 @@ export type ActiveScreen =
   | 'tracker'
   | 'analytics'
   | 'profile'
-  | 'settings';
+  | 'settings'
+  | 'admin';
+
+export interface AuthUser {
+  id: number;
+  email: string;
+  name?: string;
+  role: 'student' | 'admin';
+  isVerified: boolean;
+  isActive: boolean;
+  isDemo?: boolean;
+  createdAt?: string;
+}
+
+export interface AuthState {
+  isAuthenticated: boolean;
+  user: AuthUser | null;
+  token: string | null;
+  isLoading: boolean;
+}
+
+export interface AdminUserItem {
+  id: number;
+  email: string;
+  role: 'student' | 'admin';
+  is_verified: boolean;
+  is_active: boolean;
+  suspended_reason?: string | null;
+  full_name?: string | null;
+  degree?: string | null;
+  target_role?: string | null;
+  cgpa?: number | null;
+  created_at?: string;
+  verified_at?: string | null;
+}
+
+export interface PlatformStats {
+  total_users: number;
+  verified_users: number;
+  unverified_users: number;
+  active_users: number;
+  suspended_users: number;
+  admin_users: number;
+  verification_rate_percent: number;
+}
+
+export interface AuditLogRecord {
+  id: number;
+  user_id?: number | null;
+  target_user_id?: number | null;
+  action: string;
+  details?: string | null;
+  ip_address?: string | null;
+  created_at: string;
+}
+
